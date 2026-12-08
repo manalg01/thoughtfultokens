@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, companyLogoPlaceholders } from '@/lib/data'
 
 export function Header() {
@@ -84,25 +84,28 @@ export function CompanyShowcase(){
   <ul className="company-showcase__logos" aria-label="Client logo placeholders, to be replaced with confirmed partner logos">{companyLogoPlaceholders.map(item=><li key={item.id}><span>{item.label}</span></li>)}</ul>
  </motion.div></section>
 }
+const HERO_SLIDE_INTERVAL=3500
 export function Hero(){
  const reduceMotion=useReducedMotion()
- const [active,setActive]=useState(0)
- useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setActive(index=>(index+1)%images.heroStack.length),4200);return()=>window.clearInterval(timer)},[reduceMotion])
+ const [slide,setSlide]=useState({active:0,prev:0})
+ useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setSlide(s=>({prev:s.active,active:(s.active+1)%images.heroStack.length})),HERO_SLIDE_INTERVAL);return()=>window.clearInterval(timer)},[reduceMotion])
+ const {active,prev}=slide
  const current=images.heroStack[active]
  return <section className="hero hero-editorial" id="top"><div className="hero-editorial__inner">
-  <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><span className="hero-side__line"/></div>
+  <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p className="hero-side__desc">Customised gifts for corporates, celebrations and every meaningful moment in between.</p></div>
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
    <div className="hero-stack__layer hero-stack__layer--back" aria-hidden="true"><Image src={images.heroStack[1].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
    <div className="hero-stack__layer hero-stack__layer--middle" aria-hidden="true"><Image src={images.heroStack[2].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
    <div className="hero-stack__layer hero-stack__layer--front" aria-hidden="true"><Image src={images.heroStack[3].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
    <div className="hero-stack__layer hero-stack__layer--rear" aria-hidden="true"><Image src={images.heroStack[4].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
-   <AnimatePresence mode="wait" initial={false}><motion.div key={current.src} className="hero-stack__image" initial={reduceMotion?{opacity:1}:{opacity:0,y:18,scale:.97,rotate:1.5}} animate={{opacity:1,y:0,scale:1,rotate:0}} exit={reduceMotion?{opacity:1}:{opacity:0,y:-12,scale:1.015,rotate:-1}} transition={{duration:reduceMotion?.01:.95,ease:[.22,1,.36,1]}}>
-    <Image src={current.src} alt={current.alt} fill priority={active===0} sizes="(max-width: 700px) 76vw, (max-width: 1100px) 38vw, 32vw" />
-   </motion.div></AnimatePresence>
-   <span className="hero-stack__caption">{current.label}</span><span className="hero-stack__count">{String(active+1).padStart(2,'0')} / {String(images.heroStack.length).padStart(2,'0')}</span>
+   <div className="hero-stack__front">{images.heroStack.map((img,i)=>{const isActive=i===active,isPrev=i===prev&&!isActive
+    return <motion.div key={img.src} className="hero-stack__image" aria-hidden={!isActive} style={{zIndex:isActive?3:isPrev?2:1}} initial={false} animate={isActive?{opacity:1,scale:1}:isPrev?{opacity:1}:{opacity:0,scale:1.04}} transition={isActive&&!reduceMotion?{duration:1,ease:[.4,0,.2,1]}:{duration:0}}>
+     <Image src={img.src} alt={isActive?img.alt:''} fill priority={i===0} sizes="(max-width: 700px) 76vw, (max-width: 1100px) 38vw, 32vw" />
+    </motion.div>})}</div>
+   <AnimatePresence initial={false}><motion.span key={current.label} className="hero-stack__caption" initial={reduceMotion?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.6,ease:[.4,0,.2,1]}}>{current.label}</motion.span></AnimatePresence>
   </div>
-  <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1></div>
-  <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><span>MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED.</span><Link href="/contact">Get a quote <ArrowUpRight size={14}/></Link></div>
+  <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1><Link href="/contact" className="button-dark hero-side__cta">Get a quote <ArrowRight size={15}/></Link></div>
+  <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><span>MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED.</span><a href="#about">Scroll to discover <ArrowDown size={13}/></a></div>
  </div></section>
 }
 
