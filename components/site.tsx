@@ -90,7 +90,7 @@ export function Hero(){
  useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setActive(index=>(index+1)%images.heroStack.length),4200);return()=>window.clearInterval(timer)},[reduceMotion])
  const current=images.heroStack[active]
  return <section className="hero hero-editorial" id="top"><div className="hero-editorial__inner">
-  <div className="hero-side hero-side--left"><Eyebrow>THOUGHTFUL GIFTING</Eyebrow><p>Har tohfe mai ek<br/>ehsaas chupa hota hai.</p><span className="hero-side__line"/></div>
+  <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p>Har tohfe mai ek<br/>ehsaas chupa hota hai.</p><span className="hero-side__line"/></div>
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
    <div className="hero-stack__layer hero-stack__layer--back" aria-hidden="true"><Image src={images.heroStack[1].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
    <div className="hero-stack__layer hero-stack__layer--middle" aria-hidden="true"><Image src={images.heroStack[2].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
@@ -102,7 +102,7 @@ export function Hero(){
    <span className="hero-stack__caption">{current.label}</span><span className="hero-stack__count">{String(active+1).padStart(2,'0')} / {String(images.heroStack.length).padStart(2,'0')}</span>
   </div>
   <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1><Link href="/collections" className="hero-side__link">Explore collections <ArrowDownRight size={16}/></Link></div>
-  <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><span>MADE WITH MEANING · MADE TO BE REMEMBERED</span><Link href="/contact">Get a quote <ArrowUpRight size={14}/></Link></div>
+  <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><span>MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED.</span><Link href="/contact">Get a quote <ArrowUpRight size={14}/></Link></div>
  </div></section>
 }
 
