@@ -90,7 +90,7 @@ export function Hero(){
  useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setActive(index=>(index+1)%images.heroStack.length),4200);return()=>window.clearInterval(timer)},[reduceMotion])
  const current=images.heroStack[active]
  return <section className="hero hero-editorial" id="top"><div className="hero-editorial__inner">
-  <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p>Har tohfe mai ek<br/>ehsaas chupa hota hai.</p><span className="hero-side__line"/></div>
+  <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><span className="hero-side__line"/></div>
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
    <div className="hero-stack__layer hero-stack__layer--back" aria-hidden="true"><Image src={images.heroStack[1].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
    <div className="hero-stack__layer hero-stack__layer--middle" aria-hidden="true"><Image src={images.heroStack[2].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
