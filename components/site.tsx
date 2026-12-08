@@ -84,24 +84,30 @@ export function CompanyShowcase(){
   <ul className="company-showcase__logos" aria-label="Client logo placeholders, to be replaced with confirmed partner logos">{companyLogoPlaceholders.map(item=><li key={item.id}><span>{item.label}</span></li>)}</ul>
  </motion.div></section>
 }
-const HERO_SLIDE_INTERVAL=3500
+const HERO_SLIDE_INTERVAL=2500
+// Deck pose for a card `depth` places behind the front (0 = front). When the deck advances, the next
+// card swings forward from its tilted spot while the old front card slips out to the left from behind
+// it and tucks back into the rear of the deck.
+const HERO_DECK=[{x:0,y:0,rotate:0,scale:1},{x:3,y:.6,rotate:3,scale:.985},{x:5.8,y:1.2,rotate:6,scale:.97},{x:8.4,y:1.8,rotate:9,scale:.955}]
+function heroCardPose(depth:number,count:number){
+ const back=HERO_DECK[HERO_DECK.length-1]
+ if(depth===count-1)return {zIndex:0,leaving:true,animate:{x:['0%','-15%',`${back.x}%`],y:['0%','1%',`${back.y}%`],rotate:[0,-7,back.rotate],scale:[1,.96,back.scale],opacity:[1,1,0]}}
+ const p=HERO_DECK[Math.min(depth,HERO_DECK.length-1)]
+ return {zIndex:count-depth,leaving:false,animate:{x:`${p.x}%`,y:`${p.y}%`,rotate:p.rotate,scale:p.scale,opacity:depth<HERO_DECK.length?1:0}}
+}
 export function Hero(){
  const reduceMotion=useReducedMotion()
- const [slide,setSlide]=useState({active:0,prev:0})
- useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setSlide(s=>({prev:s.active,active:(s.active+1)%images.heroStack.length})),HERO_SLIDE_INTERVAL);return()=>window.clearInterval(timer)},[reduceMotion])
- const {active,prev}=slide
+ const [active,setActive]=useState(0)
+ const count=images.heroStack.length
+ useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setActive(i=>(i+1)%count),HERO_SLIDE_INTERVAL);return()=>window.clearInterval(timer)},[reduceMotion,count])
  const current=images.heroStack[active]
  return <section className="hero hero-editorial" id="top"><div className="hero-editorial__inner">
   <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p className="hero-side__desc">Customised gifts for corporates, celebrations and every meaningful moment in between.</p></div>
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
-   <div className="hero-stack__layer hero-stack__layer--back" aria-hidden="true"><Image src={images.heroStack[1].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
-   <div className="hero-stack__layer hero-stack__layer--middle" aria-hidden="true"><Image src={images.heroStack[2].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
-   <div className="hero-stack__layer hero-stack__layer--front" aria-hidden="true"><Image src={images.heroStack[3].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
-   <div className="hero-stack__layer hero-stack__layer--rear" aria-hidden="true"><Image src={images.heroStack[4].src} alt="" fill sizes="(max-width: 700px) 76vw, 32vw"/></div>
-   <div className="hero-stack__front">{images.heroStack.map((img,i)=>{const isActive=i===active,isPrev=i===prev&&!isActive
-    return <motion.div key={img.src} className="hero-stack__image" aria-hidden={!isActive} style={{zIndex:isActive?3:isPrev?2:1}} initial={false} animate={isActive?{opacity:1,scale:1}:isPrev?{opacity:1}:{opacity:0,scale:1.04}} transition={isActive&&!reduceMotion?{duration:1,ease:[.4,0,.2,1]}:{duration:0}}>
-     <Image src={img.src} alt={isActive?img.alt:''} fill priority={i===0} sizes="(max-width: 700px) 76vw, (max-width: 1100px) 38vw, 32vw" />
-    </motion.div>})}</div>
+   {images.heroStack.map((img,i)=>{const depth=(i-active+count)%count,pose=heroCardPose(depth,count)
+    return <motion.div key={img.src} className="hero-stack__card" aria-hidden={depth!==0} style={{zIndex:pose.zIndex}} initial={false} animate={pose.animate} transition={reduceMotion?{duration:0}:pose.leaving?{duration:1.1,times:[0,.45,1],ease:[.4,0,.2,1]}:{duration:1,ease:[.4,0,.2,1]}}>
+     <Image src={img.src} alt={depth===0?img.alt:''} fill priority={i===0} sizes="(max-width: 700px) 76vw, (max-width: 1100px) 38vw, 32vw" />
+    </motion.div>})}
    <AnimatePresence initial={false}><motion.span key={current.label} className="hero-stack__caption" initial={reduceMotion?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.6,ease:[.4,0,.2,1]}}>{current.label}</motion.span></AnimatePresence>
   </div>
   <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1><Link href="/contact" className="button-dark hero-side__cta">Get a quote <ArrowRight size={15}/></Link></div>
