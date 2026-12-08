@@ -45,7 +45,7 @@ export const visualJournalItems = [
  { src: journalImage(images.collections[1].src), alt: 'A welcome gift assembled for a new beginning', label: 'Welcome gifts', width: 144, height: 106, rotation: 1, orbitX: .50, orbitY: .37, startAngle: 300, duration: 28, delay: .55, objectPosition: 'center 55%' },
  { src: journalImage(images.collections[4].src), alt: 'A personal touch made for someone special', label: 'Personalized gifts', width: 114, height: 140, rotation: 7, orbitX: .43, orbitY: .31, startAngle: 330, duration: 23, delay: .35, objectPosition: 'center 48%' },
 ] as const
-export const nav = [{label:'Home',href:'/'},{label:'Corporate Gifting',href:'/corporate'},{label:'Collections',href:'/collections'},{label:'Visual Journal',href:'/#visual-journal'},{label:'About',href:'/about'}]
+export const nav = [{label:'Home',href:'/'},{label:'About Us',href:'/about'},{label:'Gifting Categories',href:'/#what-we-do'},{label:'Our Esteemed Clients',href:'/#clients'},{label:'Testimonials',href:'/#testimonials'},{label:'Contact Us',href:'/contact'}]
 export const companyLogoPlaceholders = [
  { id:'partner-placeholder-1', label:'Client logo placeholder' },
  { id:'partner-placeholder-2', label:'Client logo placeholder' },

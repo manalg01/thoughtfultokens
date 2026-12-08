@@ -79,7 +79,7 @@ export function Eyebrow({children}:{children:React.ReactNode}){return <p classNa
 export function SectionTitle({eyebrow,title,copy}:{eyebrow:string,title:string,copy?:string}){return <div className="section-title"><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{copy&&<p>{copy}</p>}</div>}
 export function CompanyShowcase(){
  const reduceMotion=useReducedMotion()
- return <section className="company-showcase" aria-labelledby="company-showcase-title"><motion.div className="company-showcase__inner" initial={reduceMotion?false:{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:reduceMotion?.01:.7,ease:[.22,1,.36,1]}}>
+ return <section className="company-showcase" id="clients" aria-labelledby="company-showcase-title"><motion.div className="company-showcase__inner" initial={reduceMotion?false:{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:reduceMotion?.01:.7,ease:[.22,1,.36,1]}}>
   <div className="company-showcase__intro"><Eyebrow>03 — OUR PARTNERSHIPS</Eyebrow><h2 id="company-showcase-title">In Good<br/><em>Company</em></h2><p>A selection of brands and people we've had the privilege of working with.</p></div>
   <ul className="company-showcase__logos" aria-label="Client logo placeholders, to be replaced with confirmed partner logos">{companyLogoPlaceholders.map(item=><li key={item.id}><span>{item.label}</span></li>)}</ul>
  </motion.div></section>
