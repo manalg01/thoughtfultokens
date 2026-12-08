@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, companyLogoPlaceholders } from '@/lib/data'
 
@@ -102,7 +102,7 @@ export function Hero(){
  useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setActive(i=>(i+1)%count),HERO_SLIDE_INTERVAL);return()=>window.clearInterval(timer)},[reduceMotion,count])
  const current=images.heroStack[active]
  return <section className="hero hero-editorial" id="top"><div className="hero-editorial__inner">
-  <div className="hero-side hero-side--left"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p className="hero-side__desc">Customised gifts for corporates, celebrations and every meaningful moment in between.</p></div>
+  <div className="hero-side hero-side--left"><div className="hero-side__inner"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p className="hero-side__desc">Customised gifts for corporates, celebrations and every meaningful moment in between.</p></div></div>
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
    {images.heroStack.map((img,i)=>{const depth=(i-active+count)%count,pose=heroCardPose(depth,count)
     return <motion.div key={img.src} className="hero-stack__card" aria-hidden={depth!==0} style={{zIndex:pose.zIndex}} initial={false} animate={pose.animate} transition={reduceMotion?{duration:0}:pose.leaving?{duration:1.1,times:[0,.45,1],ease:[.4,0,.2,1]}:{duration:1,ease:[.4,0,.2,1]}}>
@@ -111,7 +111,7 @@ export function Hero(){
    <AnimatePresence initial={false}><motion.span key={current.label} className="hero-stack__caption" initial={reduceMotion?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.6,ease:[.4,0,.2,1]}}>{current.label}</motion.span></AnimatePresence>
   </div>
   <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1><Link href="/contact" className="button-dark hero-side__cta">Get a quote <ArrowRight size={15}/></Link></div>
-  <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><span>MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED.</span><a href="#about">Scroll to discover <ArrowDown size={13}/></a></div>
+  <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><ScrollRevealText className="hero-foot__tagline" text="MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED." from="#aeaba3" to="#111111" offset={['start 0.98','start 0.6']}/><a href="#about">Scroll to discover <ArrowDown size={13}/></a></div>
  </div></section>
 }
 
@@ -218,4 +218,28 @@ export function CategoryIndex(){
    </li>)}</ol>
   </div>
  </div>
+}
+
+// Text that darkens letter by letter as it scrolls up through the viewport.
+type RevealOffset=NonNullable<NonNullable<Parameters<typeof useScroll>[0]>['offset']>
+function RevealChar({char,progress,range,colors}:{char:string,progress:MotionValue<number>,range:[number,number],colors:[string,string]}){
+ const color=useTransform(progress,range,colors)
+ return <motion.span style={{color}}>{char}</motion.span>
+}
+export function ScrollRevealText({text,className='',from='#cdcac2',to='#20221f',offset=['start 0.85','end 0.5']}:{text:string,className?:string,from?:string,to?:string,offset?:RevealOffset}){
+ const ref=useRef<HTMLParagraphElement>(null)
+ const reduceMotion=useReducedMotion()
+ const {scrollYProgress}=useScroll({target:ref,offset})
+ if(reduceMotion)return <p ref={ref} className={className}>{text}</p>
+ const words=text.split(' ')
+ const total=text.length
+ let index=0
+ return <p ref={ref} className={className}>
+  <span className="sr-only">{text}</span>
+  <span aria-hidden="true">{words.map((word,w)=>{
+   const chars=[...word].map((char,c)=>{const start=(index+c)/total*.85;return <RevealChar key={c} char={char} progress={scrollYProgress} range={[start,Math.min(1,start+.15)]} colors={[from,to]}/>})
+   index+=word.length+1
+   return <span key={w}><span className="reveal-word">{chars}</span>{w<words.length-1?' ':''}</span>
+  })}</span>
+ </p>
 }
