@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, companyLogoPlaceholders } from '@/lib/data'
 
 export function Header() {
@@ -101,7 +101,7 @@ export function Hero(){
    </motion.div></AnimatePresence>
    <span className="hero-stack__caption">{current.label}</span><span className="hero-stack__count">{String(active+1).padStart(2,'0')} / {String(images.heroStack.length).padStart(2,'0')}</span>
   </div>
-  <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1><Link href="/collections" className="hero-side__link">Explore collections <ArrowDownRight size={16}/></Link></div>
+  <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1></div>
   <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><span>MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED.</span><Link href="/contact">Get a quote <ArrowUpRight size={14}/></Link></div>
  </div></section>
 }
