@@ -1,21 +1,28 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { GalleryGrid } from '@/components/site'
+import { ArrowUpRight } from 'lucide-react'
+import { Eyebrow, WashingLineGallery } from '@/components/site'
 import { images } from '@/lib/data'
 
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i
 
+// "02-brass-desk-clock.jpg" -> "Brass Desk Clock". Files named only with numbers become "Piece 01".
+function captionFrom(file: string, i: number) {
+ const words = file.replace(IMAGE_FILE, '').replace(/^[\d\s._-]+/, '').replace(/[-_]+/g, ' ').trim()
+ return words ? words.replace(/(^|\s)\S/g, ch => ch.toUpperCase()) : `Piece ${String(i + 1).padStart(2, '0')}`
+}
+
 // Photos are read from public/images/gallery/<slug>/, so adding a file is all it takes to show it.
-function galleryPhotos(slug: string) {
+function galleryFiles(slug: string) {
  const dir = path.join(process.cwd(), 'public', 'images', 'gallery', slug)
  try {
   return fs
    .readdirSync(dir)
    .filter(file => IMAGE_FILE.test(file))
    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-   .map(file => `/images/gallery/${slug}/${encodeURIComponent(file)}`)
  } catch {
   return []
  }
@@ -36,11 +43,41 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function GalleryPage({ params }: { params: { slug: string } }) {
  const category = findCategory(params.slug)
  if (!category) notFound()
- const items = galleryPhotos(category.slug).map((src, i) => ({ src, alt: `${category.title} — piece ${i + 1}` }))
+ const items = galleryFiles(category.slug).map((file, i) => {
+  const title = captionFrom(file, i)
+  return { src: `/images/gallery/${category.slug}/${encodeURIComponent(file)}`, alt: `${title} — ${category.title}`, title, subtitle: category.title }
+ })
+ const words = category.title.split(' ')
+ const last = words.pop()
+ const others = images.categories.filter(c => c.slug !== category.slug)
  return (
-  <section className="gallery-page">
-   <h1 className="sr-only">{category.title}</h1>
-   <GalleryGrid items={items} label={`${category.title} gallery`} />
-  </section>
+  <>
+   <section className="gallery-hero">
+    <div className="gallery-hero__copy">
+     <Eyebrow>GIFTING CATEGORIES / {category.n}</Eyebrow>
+     <h1>{words.join(' ')} <em>{last}</em></h1>
+    </div>
+    <div className="gallery-hero__aside">
+     <p>{category.desc}</p>
+     <p className="gallery-hero__meta">
+      <span>{items.length ? `${items.length} ${items.length === 1 ? 'piece' : 'pieces'}` : 'Gallery coming soon'}</span>
+      <span>Drag the line · tap a piece to view</span>
+     </p>
+    </div>
+   </section>
+
+   <WashingLineGallery items={items} label={`${category.title} gallery`} emptySubtitle={category.title} />
+
+   <nav className="gallery-more" aria-label="Other gifting categories">
+    <Eyebrow>MORE CATEGORIES</Eyebrow>
+    <ul>
+     {others.map(c => (
+      <li key={c.slug}>
+       <Link href={c.href}><span>{c.n}</span>{c.title}<ArrowUpRight size={16} /></Link>
+      </li>
+     ))}
+    </ul>
+   </nav>
+  </>
  )
 }

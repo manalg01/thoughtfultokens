@@ -299,32 +299,156 @@ export function TestimonialList(){
  </motion.figure>)}</div>
 }
 
-// Photo-only gallery: masonry grid, click to open a full-screen viewer (arrows / Esc / swipe-free).
-const GALLERY_PLACEHOLDERS=9
-export function GalleryGrid({items,label}:{items:{src:string,alt:string}[],label:string}){
+// Category gallery: polaroid cards pinned to a sagging line that drifts on its own.
+// Drag it (mouse or touch) and the cards swing on their pins; click a card to view it full screen.
+export type LinePhoto={src:string,alt:string,title:string,subtitle:string}
+type LineEntry={photo:LinePhoto,index:number}
+
+function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|null,setIndex:React.Dispatch<React.SetStateAction<number|null>>,label:string}){
  const reduceMotion=useReducedMotion()
- const [open,setOpen]=useState<number|null>(null)
  const count=items.length
+ const isOpen=index!==null
  useEffect(()=>{
-  if(open===null)return
-  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(null);else if(e.key==='ArrowRight')setOpen(i=>i===null?i:(i+1)%count);else if(e.key==='ArrowLeft')setOpen(i=>i===null?i:(i-1+count)%count)}
+  if(!isOpen)return
+  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setIndex(null);else if(e.key==='ArrowRight')setIndex(i=>i===null?i:(i+1)%count);else if(e.key==='ArrowLeft')setIndex(i=>i===null?i:(i-1+count)%count)}
   document.addEventListener('keydown',onKey)
   const overflow=document.body.style.overflow;document.body.style.overflow='hidden'
   return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=overflow}
- },[open,count])
- if(!count)return <div className="gallery-grid" aria-hidden="true">{Array.from({length:GALLERY_PLACEHOLDERS},(_,i)=><div key={i} className={`gallery-placeholder gallery-placeholder--${i%3}`}><ImageIcon strokeWidth={1.2}/></div>)}</div>
- const step=(d:number)=>(e:React.MouseEvent)=>{e.stopPropagation();setOpen(i=>i===null?i:(i+d+count)%count)}
- return <>
-  <div className="gallery-grid">{items.map((item,i)=><motion.button type="button" key={item.src} className="gallery-item" onClick={()=>setOpen(i)} aria-label={`Open image ${i+1} of ${count}`} initial={reduceMotion?false:{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,delay:(i%3)*.08,ease:[.22,1,.36,1]}}>
-   <Image src={item.src} alt={item.alt} width={900} height={1125} sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 520px" style={{width:'100%',height:'auto'}}/>
-  </motion.button>)}</div>
-  <AnimatePresence>{open!==null&&<motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={label} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}} onClick={()=>setOpen(null)}>
-   <button type="button" className="lightbox__btn lightbox__close" aria-label="Close" onClick={()=>setOpen(null)}><X size={20}/></button>
-   {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--prev" aria-label="Previous image" onClick={step(-1)}><ChevronLeft size={22}/></button>}
-   <AnimatePresence mode="wait" initial={false}><motion.div key={open} className="lightbox__media" onClick={e=>e.stopPropagation()} initial={reduceMotion?false:{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.97}} transition={{duration:.3,ease:[.4,0,.2,1]}}>
-    <Image src={items[open].src} alt={items[open].alt} fill sizes="92vw" style={{objectFit:'contain'}}/>
-   </motion.div></AnimatePresence>
-   {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--next" aria-label="Next image" onClick={step(1)}><ChevronRight size={22}/></button>}
-  </motion.div>}</AnimatePresence>
- </>
+ },[isOpen,count,setIndex])
+ const step=(d:number)=>(e:React.MouseEvent)=>{e.stopPropagation();setIndex(i=>i===null?i:(i+d+count)%count)}
+ return <AnimatePresence>{index!==null&&items[index]&&<motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={label} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}} onClick={()=>setIndex(null)}>
+  <button type="button" className="lightbox__btn lightbox__close" aria-label="Close" onClick={()=>setIndex(null)}><X size={20}/></button>
+  {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--prev" aria-label="Previous image" onClick={step(-1)}><ChevronLeft size={22}/></button>}
+  <AnimatePresence mode="wait" initial={false}><motion.div key={index} className="lightbox__media" onClick={e=>e.stopPropagation()} initial={reduceMotion?false:{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.97}} transition={{duration:.3,ease:[.4,0,.2,1]}}>
+   <Image src={items[index].src} alt={items[index].alt} fill sizes="92vw" style={{objectFit:'contain'}}/>
+  </motion.div></AnimatePresence>
+  <p className="lightbox__caption">{items[index].title}<span>{index+1} / {count}</span></p>
+  {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--next" aria-label="Next image" onClick={step(1)}><ChevronRight size={22}/></button>}
+ </motion.div>}</AnimatePresence>
+}
+
+const mod=(a:number,b:number)=>((a%b)+b)%b
+const clamp=(v:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,v))
+function lineCardWidth(w:number){return w<560?158:w<900?180:Math.round(clamp(w*.15,196,236))}
+
+function WashingLine({entries,direction,onOpen}:{entries:LineEntry[],direction:1|-1,onOpen:(i:number)=>void}){
+ const reduceMotion=!!useReducedMotion()
+ const stageRef=useRef<HTMLDivElement>(null)
+ const pathRef=useRef<SVGPathElement>(null)
+ const cardRefs=useRef<(HTMLDivElement|null)[]>([])
+ const offsetRef=useRef(0)
+ const suppressClick=useRef(false)
+ const [size,setSize]=useState({w:0,card:220})
+ const n=entries.length
+ const pitch=size.card+Math.round(size.card*.2)
+ // Repeat the photos until the loop is wider than the screen, so the line never shows a gap.
+ const copies=size.w?Math.max(1,Math.ceil((size.w+pitch*2)/(n*pitch))):1
+ const slots=n*copies
+
+ useEffect(()=>{
+  const el=stageRef.current;if(!el)return
+  const ro=new ResizeObserver(([entry])=>{const w=Math.round(entry.contentRect.width);setSize(s=>s.w===w?s:{w,card:lineCardWidth(w)})})
+  ro.observe(el);return()=>ro.disconnect()
+ },[])
+
+ useEffect(()=>{
+  const stage=stageRef.current,path=pathRef.current
+  if(!stage||!path||!size.w)return
+  const {w,card}=size
+  const loop=slots*pitch
+  const top=30,sag=clamp(w*.045,26,72),wave=reduceMotion?0:Math.min(7,w*.005)
+  const auto=reduceMotion?0:direction*(w<560?22:30)
+  const angle=new Float32Array(slots),spin=new Float32Array(slots)
+  const yAt=(x:number,t:number)=>{const u=x/w,s=1-(2*u-1)**2;return top+sag*s+wave*Math.sin(u*7.5-t*.8)*Math.max(0,s)}
+  let vel=auto,prevVel=auto,hover=false,visible=true,raf=0,last=0,t=0,ready=false
+  const drag={active:false,x:0,time:0,moved:0,vel:0}
+
+  const frame=(now:number)=>{
+   const dt=last?Math.min(.05,(now-last)/1000):1/60;last=now;t+=dt
+   if(!drag.active){
+    const target=hover?auto*.25:auto
+    vel+=(target-vel)*(1-Math.exp(-dt*(Math.abs(vel)>Math.abs(target)?2.4:1.4)))
+    offsetRef.current+=vel*dt
+   }else vel=drag.vel
+   const acc=clamp((vel-prevVel)/dt,-5000,5000);prevVel=vel
+   let d=''
+   for(let x=-40;x<=w+40;x+=20)d+=`${x<-39?'M':'L'}${x} ${yAt(x,t).toFixed(1)}`
+   path.setAttribute('d',d)
+   for(let k=0;k<slots;k++){
+    const el=cardRefs.current[k];if(!el)continue
+    const x=mod(k*pitch-offsetRef.current+pitch,loop)-pitch
+    const pin=x+card/2,y=yAt(pin,t)
+    const slope=Math.atan((yAt(pin+4,t)-yAt(pin-4,t))/8)*57.3
+    const target=slope*.55+(reduceMotion?0:1.8*Math.sin(t*1.1+k*1.7))-clamp(vel*.012,-11,11)
+    spin[k]+=(-28*(angle[k]-target)-3.2*spin[k]-acc*.018)*dt
+    angle[k]=clamp(angle[k]+spin[k]*dt,-16,16)
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${(y-4).toFixed(1)}px,0) rotate(${angle[k].toFixed(2)}deg)`
+   }
+   if(!ready){ready=true;stage.classList.add('is-ready')}
+   raf=visible?requestAnimationFrame(frame):0
+  }
+  const start=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+
+  const move=(e:PointerEvent)=>{
+   const now=performance.now(),dx=e.clientX-drag.x
+   drag.x=e.clientX;drag.moved+=Math.abs(dx);offsetRef.current-=dx
+   drag.vel=drag.vel*.6+(-dx/Math.max(.008,(now-drag.time)/1000))*.4;drag.time=now
+   if(drag.moved>6)stage.classList.add('is-dragging')
+  }
+  const up=()=>{
+   window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up)
+   suppressClick.current=drag.moved>6
+   vel=performance.now()-drag.time>90?0:clamp(drag.vel,-2400,2400)
+   drag.active=false;stage.classList.remove('is-dragging')
+  }
+  const down=(e:PointerEvent)=>{
+   if(e.button!==0)return
+   suppressClick.current=false
+   Object.assign(drag,{active:true,x:e.clientX,time:performance.now(),moved:0,vel:0})
+   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)
+  }
+  const enter=(e:PointerEvent)=>{if(e.pointerType==='mouse')hover=true}
+  const leave=()=>{hover=false}
+  const focusIn=()=>{hover=true}
+  stage.addEventListener('pointerdown',down);stage.addEventListener('pointerenter',enter);stage.addEventListener('pointerleave',leave);stage.addEventListener('focusin',focusIn);stage.addEventListener('focusout',leave)
+  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start()})
+  io.observe(stage);start()
+  return()=>{
+   cancelAnimationFrame(raf);io.disconnect();up()
+   stage.removeEventListener('pointerdown',down);stage.removeEventListener('pointerenter',enter);stage.removeEventListener('pointerleave',leave);stage.removeEventListener('focusin',focusIn);stage.removeEventListener('focusout',leave)
+  }
+ },[size,slots,pitch,direction,reduceMotion])
+
+ return <div ref={stageRef} className="line-stage" style={{'--card':`${size.card}px`} as React.CSSProperties}>
+  <svg className="line-stage__string" aria-hidden="true"><path ref={pathRef}/></svg>
+  {Array.from({length:slots},(_,k)=>{
+   const {photo,index}=entries[k%n],clone=k>=n
+   return <div key={k} ref={el=>{cardRefs.current[k]=el}} className="line-card" aria-hidden={clone||undefined}>
+    <span className="line-card__pin" aria-hidden="true"/>
+    {photo.src?<button type="button" className="line-card__body" tabIndex={clone?-1:undefined} aria-label={`View ${photo.title}`} onClick={()=>{if(suppressClick.current){suppressClick.current=false;return}onOpen(index)}}>
+     <span className="line-card__photo"><Image src={photo.src} alt={photo.alt} fill sizes={`${size.card}px`} draggable={false}/></span>
+     <span className="line-card__title">{photo.title}</span>
+     <span className="line-card__sub">{photo.subtitle}</span>
+    </button>:<div className="line-card__body line-card__body--empty">
+     <span className="line-card__photo" style={{background:LINE_TINTS[index%LINE_TINTS.length]}}><ImageIcon strokeWidth={1.2}/></span>
+     <span className="line-card__title">{photo.title}</span>
+     <span className="line-card__sub">{photo.subtitle}</span>
+    </div>}
+   </div>
+  })}
+ </div>
+}
+
+const LINE_TINTS=['#ebe5da','#e5e8e3','#efe5e0','#e3e6ea','#ece7dc','#e8e1db']
+const LINE_PLACEHOLDERS=8
+export function WashingLineGallery({items,label,emptySubtitle}:{items:LinePhoto[],label:string,emptySubtitle:string}){
+ const [open,setOpen]=useState<number|null>(null)
+ const list=items.length?items:Array.from({length:LINE_PLACEHOLDERS},()=>({src:'',alt:'',title:'Photo coming soon',subtitle:emptySubtitle}))
+ const entries=list.map((photo,index)=>({photo,index}))
+ // Lots of photos? Hang them on two lines drifting in opposite directions.
+ const rows=entries.length>10?[entries.filter((_,i)=>i%2===0),entries.filter((_,i)=>i%2===1)]:[entries]
+ return <div className="line-gallery" role="region" aria-label={label}>
+  {rows.map((row,i)=><WashingLine key={i} entries={row} direction={i?-1:1} onOpen={setOpen}/>)}
+  {items.length>0&&<Lightbox items={items} index={open} setIndex={setOpen} label={label}/>}
+ </div>
 }
