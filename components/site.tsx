@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, companyLogoPlaceholders } from '@/lib/data'
@@ -242,6 +242,7 @@ export function FounderPortrait(){
  return <motion.figure className="founder-portrait" initial={reduceMotion?false:{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:1,ease:[.22,1,.36,1]}}>
   <div className="founder-portrait__frame">
    <span className="founder-portrait__outline" aria-hidden="true"/>
+   <SpinBadge className="founder-portrait__badge"/>
    <div className="founder-portrait__media">{src
     ?<Image src={src} alt={alt} fill sizes="(max-width: 700px) 80vw, 34vw"/>
     :<div className="founder-portrait__placeholder" role="img" aria-label="Founder portrait coming soon"><span>S</span><small>Founder portrait</small></div>}</div>
@@ -269,4 +270,14 @@ export function FounderJourney(){
    </motion.li>)}
   </ol>
  </div>
+}
+
+// Rotating circular badge: "HAR TOHFE MEIN EK EHSAAS · MADE WITH MEANING ·" around an italic TT.
+export function SpinBadge({className=''}:{className?:string}){
+ const reduceMotion=useReducedMotion()
+ const pathId=`spin-badge-${useId().replace(/:/g,'')}`
+ return <motion.div className={`spin-badge ${className}`} aria-hidden="true" initial={reduceMotion?false:{opacity:0,scale:.6}} whileInView={{opacity:1,scale:1}} viewport={{once:true,amount:.5}} transition={{duration:.8,delay:.5,ease:[.2,.7,.3,1]}}>
+  <svg viewBox="0 0 120 120"><defs><path id={pathId} d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href={`#${pathId}`} textLength="272" lengthAdjust="spacingAndGlyphs">HAR TOHFE MEIN EK EHSAAS · MADE WITH MEANING · </textPath></text></svg>
+  <span>TT</span>
+ </motion.div>
 }

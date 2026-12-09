@@ -229,3 +229,12 @@ html,body{max-width:100%;overflow-x:clip}
 .founder-story .founder-sign{display:flex;align-items:baseline;gap:14px;margin:0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#77786f}
 .founder-sign span{font:italic 400 34px var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--ink)}
 @media(max-width:700px){.founder-head h2{font-size:clamp(40px,10.5vw,60px)}.founder-body{display:block}.founder-portrait{position:relative;top:auto;width:82%;margin:0 auto 64px}.founder-portrait__outline{inset:-10px -10px 10px 10px}.founder-story p{font-size:13px}.founder-story .founder-lead{font-size:22px}.founder-journey ol{padding-left:28px}.founder-journey__dot{left:-28px}.founder-story .founder-quote{font-size:21px}}
+/* Rotating circular badge */
+.spin-badge{position:absolute;z-index:2;width:118px;height:118px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 10px 30px rgba(32,34,31,.08)}
+.spin-badge svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin-badge-rotate 24s linear infinite}
+.spin-badge text{font:600 7.4px var(--sans);letter-spacing:.12em;fill:var(--ink)}
+.spin-badge span{font:italic 400 22px var(--serif);color:#899eaa;letter-spacing:-.02em}
+@keyframes spin-badge-rotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin-badge svg{animation:none}}
+.founder-portrait__badge{left:-54px;bottom:64px}
+@media(max-width:700px){.spin-badge{width:88px;height:88px}.spin-badge span{font-size:17px}.founder-portrait__badge{left:-22px;bottom:28px}}
