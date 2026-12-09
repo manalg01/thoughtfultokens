@@ -263,3 +263,22 @@ html,body{max-width:100%;overflow-x:clip}
 .testimonial-empty .eyebrow{margin-bottom:20px}
 .testimonial-empty__text{margin:0;font:italic 400 clamp(22px,2.2vw,32px)/1.45 var(--serif);color:#5f625c}
 @media(max-width:700px){.clients-intro{display:block}.clients-intro>p:not(.eyebrow){font-size:21px}.client-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.testimonial-grid{grid-template-columns:1fr}.testimonial-empty__text{font-size:21px}}
+/* Category galleries (/gallery/<slug>) — photos only */
+.gallery-page{max-width:1600px;min-height:70vh;margin:0 auto;padding:clamp(28px,4vw,56px) 4vw clamp(80px,9vw,130px)}
+.gallery-grid{columns:3;column-gap:clamp(12px,1.4vw,20px)}
+.gallery-item,.gallery-placeholder{display:block;width:100%;margin:0 0 clamp(12px,1.4vw,20px);border-radius:4px;overflow:hidden;break-inside:avoid}
+.gallery-item{padding:0;border:0;background:#e8e3d9;cursor:zoom-in}
+.gallery-item img{display:block;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.gallery-item:hover img{transform:scale(1.03)}
+.gallery-item:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.gallery-placeholder{display:grid;place-items:center;background:#ebe7df;color:#c9c4b9}
+.gallery-placeholder--0{aspect-ratio:4/5}.gallery-placeholder--1{aspect-ratio:1}.gallery-placeholder--2{aspect-ratio:3/4}
+.gallery-placeholder svg{width:30px;height:30px}
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(24,25,23,.93)}
+.lightbox__media{position:relative;width:min(88vw,1200px);height:86vh}
+.lightbox__btn{position:absolute;z-index:2;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;transition:background .25s,border-color .25s}
+.lightbox__btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+.lightbox__close{top:22px;right:22px}
+.lightbox__nav{top:50%;transform:translateY(-50%)}
+.lightbox__nav--prev{left:22px}.lightbox__nav--next{right:22px}
+@media(max-width:700px){.gallery-page{padding:18px 4vw 70px}.gallery-grid{columns:2;column-gap:10px}.gallery-item,.gallery-placeholder{margin-bottom:10px}.lightbox__media{width:94vw;height:74vh}.lightbox__btn{width:42px;height:42px}.lightbox__nav{top:auto;bottom:22px;transform:none}.lightbox__nav--prev{left:calc(50% - 52px)}.lightbox__nav--next{right:calc(50% - 52px)}}

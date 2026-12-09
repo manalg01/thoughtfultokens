@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Image as ImageIcon, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, clients, testimonials } from '@/lib/data'
 
 export function Header() {
@@ -297,4 +297,34 @@ export function TestimonialList(){
   <blockquote>{t.quote}</blockquote>
   <figcaption><strong>{t.name}</strong>{t.role}</figcaption>
  </motion.figure>)}</div>
+}
+
+// Photo-only gallery: masonry grid, click to open a full-screen viewer (arrows / Esc / swipe-free).
+const GALLERY_PLACEHOLDERS=9
+export function GalleryGrid({items,label}:{items:{src:string,alt:string}[],label:string}){
+ const reduceMotion=useReducedMotion()
+ const [open,setOpen]=useState<number|null>(null)
+ const count=items.length
+ useEffect(()=>{
+  if(open===null)return
+  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(null);else if(e.key==='ArrowRight')setOpen(i=>i===null?i:(i+1)%count);else if(e.key==='ArrowLeft')setOpen(i=>i===null?i:(i-1+count)%count)}
+  document.addEventListener('keydown',onKey)
+  const overflow=document.body.style.overflow;document.body.style.overflow='hidden'
+  return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=overflow}
+ },[open,count])
+ if(!count)return <div className="gallery-grid" aria-hidden="true">{Array.from({length:GALLERY_PLACEHOLDERS},(_,i)=><div key={i} className={`gallery-placeholder gallery-placeholder--${i%3}`}><ImageIcon strokeWidth={1.2}/></div>)}</div>
+ const step=(d:number)=>(e:React.MouseEvent)=>{e.stopPropagation();setOpen(i=>i===null?i:(i+d+count)%count)}
+ return <>
+  <div className="gallery-grid">{items.map((item,i)=><motion.button type="button" key={item.src} className="gallery-item" onClick={()=>setOpen(i)} aria-label={`Open image ${i+1} of ${count}`} initial={reduceMotion?false:{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,delay:(i%3)*.08,ease:[.22,1,.36,1]}}>
+   <Image src={item.src} alt={item.alt} width={900} height={1125} sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 520px" style={{width:'100%',height:'auto'}}/>
+  </motion.button>)}</div>
+  <AnimatePresence>{open!==null&&<motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={label} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}} onClick={()=>setOpen(null)}>
+   <button type="button" className="lightbox__btn lightbox__close" aria-label="Close" onClick={()=>setOpen(null)}><X size={20}/></button>
+   {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--prev" aria-label="Previous image" onClick={step(-1)}><ChevronLeft size={22}/></button>}
+   <AnimatePresence mode="wait" initial={false}><motion.div key={open} className="lightbox__media" onClick={e=>e.stopPropagation()} initial={reduceMotion?false:{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.97}} transition={{duration:.3,ease:[.4,0,.2,1]}}>
+    <Image src={items[open].src} alt={items[open].alt} fill sizes="92vw" style={{objectFit:'contain'}}/>
+   </motion.div></AnimatePresence>
+   {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--next" aria-label="Next image" onClick={step(1)}><ChevronRight size={22}/></button>}
+  </motion.div>}</AnimatePresence>
+ </>
 }
