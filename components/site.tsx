@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { nav, images, visualJournalItems, companyLogoPlaceholders } from '@/lib/data'
+import { nav, images, visualJournalItems, clients, testimonials } from '@/lib/data'
 
 export function Header() {
  const [scrolled,setScrolled]=useState(false), [open,setOpen]=useState(false)
@@ -17,7 +17,7 @@ export function Header() {
   <button className="menu-toggle" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
  </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}><Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link></motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Get a quote <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
 }
-export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/"><Image className="brand-mark" src="/images/thoughtful-tokens-mark.jpg" alt="" width={48} height={48}/><span className="brand-name">Thoughtful Tokens<span>™</span></span></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{[...nav,{label:'Contact',href:'/contact'}].map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href="mailto:hello@thoughtfultokens.in">hello@thoughtfultokens.in</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
+export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/"><Image className="brand-mark" src="/images/thoughtful-tokens-mark.jpg" alt="" width={48} height={48}/><span className="brand-name">Thoughtful Tokens<span>™</span></span></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href="mailto:hello@thoughtfultokens.in">hello@thoughtfultokens.in</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
 export function Photo({
  src,
  alt,
@@ -77,13 +77,6 @@ export function Reveal({
 export function ArrowLink({href,children}:{href:string,children:React.ReactNode}){return <Link className="text-link" href={href}>{children}<span><ArrowUpRight size={17}/></span></Link>}
 export function Eyebrow({children}:{children:React.ReactNode}){return <p className="eyebrow">{children}</p>}
 export function SectionTitle({eyebrow,title,copy}:{eyebrow:string,title:string,copy?:string}){return <div className="section-title"><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{copy&&<p>{copy}</p>}</div>}
-export function CompanyShowcase(){
- const reduceMotion=useReducedMotion()
- return <section className="company-showcase" id="clients" aria-labelledby="company-showcase-title"><motion.div className="company-showcase__inner" initial={reduceMotion?false:{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:reduceMotion?.01:.7,ease:[.22,1,.36,1]}}>
-  <div className="company-showcase__intro"><Eyebrow>03 — OUR PARTNERSHIPS</Eyebrow><h2 id="company-showcase-title">In Good<br/><em>Company</em></h2><p>A selection of brands and people we've had the privilege of working with.</p></div>
-  <ul className="company-showcase__logos" aria-label="Client logo placeholders, to be replaced with confirmed partner logos">{companyLogoPlaceholders.map(item=><li key={item.id}><span>{item.label}</span></li>)}</ul>
- </motion.div></section>
-}
 const HERO_SLIDE_INTERVAL=2500
 // Deck pose for a card `depth` places behind the front (0 = front). When the deck advances, the next
 // card swings forward from its tilted spot while the old front card slips out to the left from behind
@@ -280,4 +273,28 @@ export function SpinBadge({className=''}:{className?:string}){
   <svg viewBox="0 0 120 120"><defs><path id={pathId} d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href={`#${pathId}`} textLength="272" lengthAdjust="spacingAndGlyphs">HAR TOHFE MEIN EK EHSAAS · MADE WITH MEANING · </textPath></text></svg>
   <span>TT</span>
  </motion.div>
+}
+
+const CLIENT_PLACEHOLDER_COUNT=8
+export function ClientWall(){
+ const reduceMotion=useReducedMotion()
+ const tiles=clients.length?clients:Array.from({length:CLIENT_PLACEHOLDER_COUNT},()=>({name:'',logo:undefined as string|undefined}))
+ return <ul className="client-wall" aria-label={clients.length?'Our clients':'Client logos coming soon'}>{tiles.map((c,i)=><motion.li key={c.name||i} initial={reduceMotion?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.4}} transition={{duration:.7,delay:(i%4)*.08,ease:[.22,1,.36,1]}}>
+  {c.logo?<span className="client-wall__logo"><Image src={c.logo} alt={c.name} fill sizes="(max-width: 700px) 40vw, 18vw"/></span>
+   :c.name?<span className="client-wall__name">{c.name}</span>
+   :<span className="client-wall__placeholder">Client logo</span>}
+ </motion.li>)}</ul>
+}
+
+export function TestimonialList(){
+ const reduceMotion=useReducedMotion()
+ if(!testimonials.length)return <Reveal className="testimonial-empty">
+  <span className="testimonial-empty__mark" aria-hidden="true">“</span>
+  <Eyebrow>YOUR STORY COULD BE HERE</Eyebrow>
+  <p className="testimonial-empty__text">We’re gathering notes from the people we’ve had the pleasure of gifting with. Kind words from our clients will live here soon.</p>
+ </Reveal>
+ return <div className="testimonial-grid">{testimonials.map((t,i)=><motion.figure key={t.name+i} className="testimonial-card" initial={reduceMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.8,delay:(i%2)*.12,ease:[.22,1,.36,1]}}>
+  <blockquote>{t.quote}</blockquote>
+  <figcaption><strong>{t.name}</strong>{t.role}</figcaption>
+ </motion.figure>)}</div>
 }
