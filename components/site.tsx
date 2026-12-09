@@ -157,28 +157,6 @@ export function JournalGrid(){
  </div>
 }
 
-export function StoryVisual(){
- const ref=useRef<HTMLDivElement>(null)
- const reduceMotion=useReducedMotion()
- const {scrollYProgress}=useScroll({target:ref,offset:['start end','end start']})
- const imageY=useTransform(scrollYProgress,[0,1],['-7%','7%'])
- const frameY=useTransform(scrollYProgress,[0,1],[36,-36])
- const inView=useInView(ref,{once:true,amount:.25})
- const shown=reduceMotion||inView
- return <div className="story-visual" ref={ref}>
-  <motion.span className="story-visual__frame" aria-hidden="true" style={reduceMotion?undefined:{y:frameY}}/>
-  <motion.div className="story-visual__mask" initial={reduceMotion?false:{clipPath:'inset(100% 0% 0% 0%)'}} animate={shown?{clipPath:'inset(0% 0% 0% 0%)'}:undefined} transition={{duration:1.4,ease:[.65,0,.35,1]}}>
-   <motion.div className="story-visual__image" style={reduceMotion?undefined:{y:imageY}} initial={reduceMotion?false:{scale:1.32}} animate={shown?{scale:1.16}:undefined} transition={{duration:1.8,ease:[.2,.7,.3,1]}}>
-    <Image src={images.story.src} alt={images.story.alt} fill sizes="(max-width: 700px) 88vw, 42vw"/>
-   </motion.div>
-  </motion.div>
-  <motion.div className="story-visual__badge" aria-hidden="true" initial={reduceMotion?false:{opacity:0,scale:.6}} animate={shown?{opacity:1,scale:1}:undefined} transition={{duration:.8,delay:1,ease:[.2,.7,.3,1]}}>
-   <svg viewBox="0 0 120 120"><defs><path id="story-badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#story-badge-circle" textLength="272" lengthAdjust="spacingAndGlyphs">HAR TOHFE MEIN EK EHSAAS · MADE WITH MEANING · </textPath></text></svg>
-   <span>TT</span>
-  </motion.div>
- </div>
-}
-
 const CATEGORY_INTERVAL=5000
 export function CategoryIndex(){
  const categories=images.categories
