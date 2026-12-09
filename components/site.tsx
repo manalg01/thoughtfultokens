@@ -243,3 +243,52 @@ export function ScrollRevealText({text,className='',from='#cdcac2',to='#20221f',
   })}</span>
  </p>
 }
+
+const WHY_PILLARS=[{n:'01',word:'Useful,',line:'with beauty'},{n:'02',word:'Personal,',line:'by nature'},{n:'03',word:'Thoughtful,',line:'at every scale'}]
+export function WhyPillars(){
+ const reduceMotion=useReducedMotion()
+ return <div className="why-pillars-wrap">
+  <p className="why-label">Our gifts are</p>
+  <ol className="why-pillars">{WHY_PILLARS.map((p,i)=><motion.li key={p.n} className="why-pillar" initial={reduceMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.4}} transition={{duration:.9,delay:i*.14,ease:[.22,1,.36,1]}}>
+   <motion.span className="why-pillar__line" aria-hidden="true" initial={reduceMotion?false:{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,amount:.4}} transition={{duration:1.1,delay:.15+i*.14,ease:[.65,0,.35,1]}}/>
+   <span className="why-pillar__n">{p.n}</span>
+   <h3>{p.word}</h3>
+   <p>{p.line}</p>
+  </motion.li>)}</ol>
+ </div>
+}
+
+export function FounderPortrait(){
+ const reduceMotion=useReducedMotion()
+ const {src,alt}=images.founder
+ return <motion.figure className="founder-portrait" initial={reduceMotion?false:{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:1,ease:[.22,1,.36,1]}}>
+  <div className="founder-portrait__frame">
+   <span className="founder-portrait__outline" aria-hidden="true"/>
+   <div className="founder-portrait__media">{src
+    ?<Image src={src} alt={alt} fill sizes="(max-width: 700px) 80vw, 34vw"/>
+    :<div className="founder-portrait__placeholder" role="img" aria-label="Founder portrait coming soon"><span>S</span><small>Founder portrait</small></div>}</div>
+  </div>
+ </motion.figure>
+}
+
+const FOUNDER_JOURNEY=[
+ {n:'01',title:'A dream',text:'No workspace, no team, no machinery – just creativity and determination.'},
+ {n:'02',title:'Small orders',text:'Every creation made with love, and happy customers as our ambassadors.'},
+ {n:'03',title:'In-house',text:'Self-owned machinery and customisation, all under one roof.'},
+ {n:'04',title:'Our studio',text:'A space where clients can explore and experience Thoughtful Tokens.'},
+]
+export function FounderJourney(){
+ const reduceMotion=useReducedMotion()
+ return <div className="founder-journey">
+  <p className="founder-journey__label">The journey</p>
+  <ol>
+   <motion.span className="founder-journey__line" aria-hidden="true" initial={reduceMotion?false:{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true,amount:.3}} transition={{duration:1.6,ease:[.65,0,.35,1]}}/>
+   {FOUNDER_JOURNEY.map((step,i)=><motion.li key={step.n} initial={reduceMotion?false:{opacity:0,x:-12}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.6}} transition={{duration:.7,delay:.2+i*.18,ease:[.22,1,.36,1]}}>
+    <span className="founder-journey__dot" aria-hidden="true"/>
+    <span className="founder-journey__n">{step.n}</span>
+    <h3>{step.title}</h3>
+    <p>{step.text}</p>
+   </motion.li>)}
+  </ol>
+ </div>
+}

@@ -185,3 +185,58 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:1000px){.hero-foot__tagline{font-size:12px;letter-spacing:.12em}}
 @media(min-width:701px) and (max-width:850px){.hero-foot__tagline{font-size:9.5px;letter-spacing:.1em}}
 @media(max-width:700px){.hero-foot__tagline{display:none}}
+/* Homepage 03 — Why choose us (light, type-led) */
+.why{position:relative;background:var(--paper);color:var(--ink);overflow:hidden;isolation:isolate}
+.why::before{content:'';position:absolute;z-index:-1;width:70vw;height:70vw;max-width:980px;max-height:980px;right:-18vw;top:-24vw;border-radius:50%;background:radial-gradient(circle,rgba(130,153,168,.13),transparent 65%);pointer-events:none}
+.why-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:6vw;margin-bottom:clamp(70px,8vw,120px)}
+.why-head h2{font:400 clamp(45px,6.5vw,92px)/.93 var(--serif);letter-spacing:-.045em;margin:0;color:var(--ink)}
+.why-head h2 em{font-weight:400;color:#899eaa}
+.why-head>p{max-width:470px;margin:0 0 8px;line-height:1.9;color:#656761}
+.why-label{margin:0 0 26px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#666962}
+.why-pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,56px)}
+.why-pillar{position:relative;padding-top:30px}
+.why-pillar__line{position:absolute;top:0;left:0;width:100%;height:1px;background:rgba(32,34,31,.22);transform-origin:left center}
+.why-pillar__n{font-size:10px;letter-spacing:.14em;color:#8a8b84}
+.why-pillar h3{margin:clamp(28px,3vw,44px) 0 10px;font:400 clamp(40px,4.6vw,70px)/1 var(--serif);letter-spacing:-.04em;color:var(--ink);transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.why-pillar p{margin:0;font:italic 400 clamp(19px,1.8vw,26px)/1.3 var(--serif);color:#899eaa}
+.why-pillar:hover h3{transform:translateX(6px)}
+.why-close{display:flex;justify-content:space-between;align-items:flex-end;gap:6vw;margin-top:clamp(80px,9vw,130px);padding-top:clamp(36px,4vw,56px);border-top:1px solid rgba(32,34,31,.12)}
+.why-closing{max-width:760px;margin:0;font:400 clamp(26px,2.8vw,40px)/1.25 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.why-close .button-dark{flex-shrink:0;white-space:nowrap}
+.button-light{display:inline-flex;align-items:center;gap:22px;flex-shrink:0;padding:16px 22px;background:#f7f5f0;color:var(--ink);border:1px solid #f7f5f0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s}
+.button-light:hover{background:transparent;color:#f7f5f0}
+.button-light svg{transition:transform .25s}.button-light:hover svg{transform:translateX(3px)}
+@media(max-width:1000px){.why-pillar h3{font-size:clamp(34px,4.4vw,48px)}}
+@media(max-width:700px){.why-head{display:block;margin-bottom:56px}.why-head h2{font-size:clamp(49px,12vw,70px)}.why-head>p{margin-top:22px;font-size:12px}.why-pillars{grid-template-columns:1fr;gap:34px}.why-pillar h3{margin-top:22px;font-size:clamp(38px,10vw,48px)}.why-close{display:block;margin-top:64px}.why-closing{font-size:24px;margin-bottom:28px}.why-close .button-dark{padding:14px 18px;font-size:9px;gap:14px}}
+/* Homepage 04 — Our founder */
+.founder{background:#efece5}
+.founder-head{max-width:1000px;margin-bottom:clamp(60px,7vw,100px)}
+.founder-head h2{font:400 clamp(42px,5.8vw,84px)/.95 var(--serif);letter-spacing:-.045em;margin:0}
+.founder-head h2 em{font-weight:400;color:#899eaa}
+.founder-body{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:clamp(48px,8vw,130px);align-items:start}
+.founder-portrait{position:sticky;top:110px;margin:0}
+.founder-portrait__frame{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 190px)}
+.founder-portrait__outline{position:absolute;inset:-16px -16px 16px 16px;border:1px solid var(--blue);border-radius:999px 999px 0 0;opacity:.65;pointer-events:none}
+.founder-portrait__media{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 0 0;background:#e3ded4}
+.founder-portrait__media img{object-fit:cover;object-position:center 30%}
+.founder-portrait__placeholder{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle at 50% 38%,#f3efe8,#e1dbd0 70%);color:#899eaa}
+.founder-portrait__placeholder span{font:italic 400 clamp(90px,10vw,150px)/1 var(--serif)}
+.founder-portrait__placeholder small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8a8b84}
+.founder-story{max-width:600px}
+.founder-story p{line-height:1.9;color:#656761;margin:0 0 20px}
+.founder-story .founder-lead{font:400 clamp(23px,2.2vw,32px)/1.32 var(--serif);letter-spacing:-.02em;color:var(--ink);margin-bottom:30px}
+.founder-journey{margin:52px 0 56px}
+.founder-journey__label{font-size:9px!important;letter-spacing:.16em;text-transform:uppercase;color:#666962!important;margin:0 0 26px!important}
+.founder-journey ol{position:relative;list-style:none;margin:0;padding:0 0 0 34px;display:grid;gap:26px}
+.founder-journey__line{position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:rgba(32,34,31,.25);transform-origin:top center}
+.founder-journey li{position:relative;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:baseline}
+.founder-journey__dot{position:absolute;left:-34px;top:7px;width:11px;height:11px;border-radius:50%;background:#efece5;border:1px solid var(--blue)}
+.founder-journey li:last-child .founder-journey__dot{background:var(--blue)}
+.founder-journey__n{font-size:10px;letter-spacing:.12em;color:#8a8b84}
+.founder-journey h3{margin:0;font:400 clamp(22px,2vw,28px)/1.1 var(--serif);letter-spacing:-.02em}
+.founder-journey li p{grid-column:2;margin:6px 0 0!important;font-size:13px;line-height:1.7!important}
+.founder-story .founder-quote{margin:0 0 34px;padding-left:22px;border-left:1px solid var(--blue);font:italic 400 clamp(22px,2.1vw,30px)/1.4 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.founder-story .founder-closing{font:400 clamp(18px,1.6vw,22px)/1.5 var(--serif);color:var(--ink);margin-bottom:26px}
+.founder-story .founder-sign{display:flex;align-items:baseline;gap:14px;margin:0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#77786f}
+.founder-sign span{font:italic 400 34px var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+@media(max-width:700px){.founder-head h2{font-size:clamp(40px,10.5vw,60px)}.founder-body{display:block}.founder-portrait{position:relative;top:auto;width:82%;margin:0 auto 64px}.founder-portrait__outline{inset:-10px -10px 10px 10px}.founder-story p{font-size:13px}.founder-story .founder-lead{font-size:22px}.founder-journey ol{padding-left:28px}.founder-journey__dot{left:-28px}.founder-story .founder-quote{font-size:21px}}

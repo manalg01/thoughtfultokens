@@ -8,6 +8,8 @@ export const images = {
   { src:'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85', alt:'Stationery and keepsakes arranged with care', label:'Little things, lasting meaning' },
   { src:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85', alt:'A considered assortment for a thoughtful gift', label:'Curated with intention' },
  ],
+ // Founder portrait: put the photo in public/images (e.g. founder.jpg) and set src to '/images/founder.jpg'.
+ founder: { src: '' as string, alt: 'Sneha, founder of Thoughtful Tokens' },
  story: { src: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1400&q=85', alt: 'A hand-tied gift with a soft ribbon' },
  detail: { src: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1400&q=85', alt: 'Carefully arranged gift packaging' },
  categories: [
