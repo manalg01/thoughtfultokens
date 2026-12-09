@@ -309,3 +309,15 @@ button.line-card__body:hover{box-shadow:0 26px 46px -24px rgba(32,34,31,.55)}
 .lightbox__nav--prev{left:22px}.lightbox__nav--next{right:22px}
 @media(max-width:900px){.gallery-hero{grid-template-columns:1fr;align-items:start;gap:26px}.gallery-more ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-more li+li{border-left:0}.gallery-more li{border-bottom:1px solid var(--line)}.gallery-more li:nth-child(even) a{padding-left:clamp(12px,1.6vw,26px);border-left:1px solid var(--line)}.gallery-more li:nth-child(odd) a{padding-left:0}}
 @media(max-width:700px){.gallery-hero{padding:44px 6vw 10px}.gallery-hero h1{font-size:clamp(46px,13vw,64px)}.gallery-hero__aside>p:first-child{font-size:13px;margin-bottom:20px}.line-stage{height:calc(var(--card) * 1.33 + 118px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}.line-card__body{padding:7px 7px 12px;border-radius:13px}.line-card__title{font-size:12.5px;margin-top:9px}.line-card__sub{font-size:10px}.gallery-more ul{grid-template-columns:1fr}.gallery-more li:nth-child(even) a{padding-left:0;border-left:0}.gallery-more a{font-size:22px;padding:16px 0}.lightbox__media{width:94vw;height:68vh}.lightbox__btn{width:42px;height:42px}.lightbox__nav{top:auto;bottom:22px;transform:none}.lightbox__nav--prev{left:calc(50% - 52px)}.lightbox__nav--next{right:calc(50% - 52px)}.lightbox__caption{top:30px;bottom:auto;left:22px;transform:none;font-size:17px}}
+
+/* Brand logo (monogram + wordmark cut from the logo artwork) */
+.site-header .wordmark{gap:11px}
+.site-header .brand-mark{width:auto;height:52px;border-radius:0;object-fit:contain}
+.brand-wordmark{display:block;flex:0 0 auto;width:auto}
+.site-header .brand-wordmark{height:21px}
+.footer-mark .brand-mark{width:auto;height:64px;border-radius:0;object-fit:contain}
+.footer-mark .brand-wordmark{height:27px}
+.spin-badge__logo{position:relative;width:56px;height:auto}
+@media(max-width:1100px){.site-header .brand-wordmark{height:19px}}
+@media(min-width:701px) and (max-width:850px){.site-header .wordmark{gap:7px}.site-header .brand-mark{width:auto;height:38px}.site-header .brand-wordmark{height:15px}}
+@media(max-width:700px){.site-header .wordmark{gap:8px}.site-header .brand-mark{width:auto;height:40px}.site-header .brand-wordmark{height:17px}.footer-mark .brand-mark{height:54px}.footer-mark .brand-wordmark{height:23px}.spin-badge__logo{width:42px}}

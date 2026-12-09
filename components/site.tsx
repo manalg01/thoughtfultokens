@@ -11,13 +11,13 @@ export function Header() {
  useEffect(()=>{const f=()=>setScrolled(window.scrollY>32);window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[])
  const headerNav=nav
  return <header className={`site-header ${scrolled?'is-scrolled':''}`}><div className="nav-wrap">
-  <Link className="wordmark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/thoughtful-tokens-mark.jpg" alt="" width={42} height={42}/><span className="brand-name">Thoughtful Tokens<span>™</span></span></Link>
+  <Link className="wordmark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={64} height={52} priority/><Image className="brand-wordmark" src="/images/logo-wordmark.png" alt="" width={138} height={21} priority/></Link>
   <nav className="desktop-nav" aria-label="Main navigation">{headerNav.map(x=><Link key={x.label} href={x.href}>{x.label}</Link>)}</nav>
   <Link className="nav-cta" href="/contact">Start with a thought <ArrowUpRight size={15}/></Link>
   <button className="menu-toggle" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
  </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}><Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link></motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Start with a thought <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
 }
-export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/"><Image className="brand-mark" src="/images/thoughtful-tokens-mark.jpg" alt="" width={48} height={48}/><span className="brand-name">Thoughtful Tokens<span>™</span></span></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href="mailto:hello@thoughtfultokens.in">hello@thoughtfultokens.in</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
+export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={78} height={64}/><Image className="brand-wordmark" src="/images/logo-wordmark-light.png" alt="" width={177} height={27}/></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href="mailto:hello@thoughtfultokens.in">hello@thoughtfultokens.in</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
 export function Photo({
  src,
  alt,
@@ -271,7 +271,7 @@ export function SpinBadge({className=''}:{className?:string}){
  const pathId=`spin-badge-${useId().replace(/:/g,'')}`
  return <motion.div className={`spin-badge ${className}`} aria-hidden="true" initial={reduceMotion?false:{opacity:0,scale:.6}} whileInView={{opacity:1,scale:1}} viewport={{once:true,amount:.5}} transition={{duration:.8,delay:.5,ease:[.2,.7,.3,1]}}>
   <svg viewBox="0 0 120 120"><defs><path id={pathId} d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href={`#${pathId}`} textLength="272" lengthAdjust="spacingAndGlyphs">HAR TOHFE MEIN EK EHSAAS · MADE WITH MEANING · </textPath></text></svg>
-  <span>TT</span>
+  <Image className="spin-badge__logo" src="/images/logo-monogram.png" alt="" width={56} height={46}/>
  </motion.div>
 }
 
