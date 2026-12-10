@@ -49,7 +49,22 @@ export const visualJournalItems = [
  { src: journalImage(images.collections[1].src), alt: 'A welcome gift assembled for a new beginning', label: 'Welcome gifts', width: 144, height: 106, rotation: 1, orbitX: .50, orbitY: .37, startAngle: 300, duration: 28, delay: .55, objectPosition: 'center 55%' },
  { src: journalImage(images.collections[4].src), alt: 'A personal touch made for someone special', label: 'Personalized gifts', width: 114, height: 140, rotation: 7, orbitX: .43, orbitY: .31, startAngle: 330, duration: 23, delay: .35, objectPosition: 'center 48%' },
 ] as const
-export const nav = [{label:'Home',href:'/'},{label:'About Us',href:'/#about'},{label:'Gifting Categories',href:'/#what-we-do'},{label:'Our Esteemed Clients',href:'/clients'},{label:'Testimonials',href:'/testimonials'},{label:'Contact Us',href:'/contact'}]
+// Main menu. Items with `children` open a dropdown (desktop) or an expandable group (mobile menu).
+export type NavLink = { label: string; href: string }
+export type NavItem = NavLink & { children?: NavLink[] }
+export const nav: NavItem[] = [
+ {label:'Home',href:'/'},
+ {label:'About Us',href:'/#about',children:[
+  {label:'Our Story',href:'/#about'},
+  {label:'What We Do',href:'/#what-we-do'},
+  {label:'Why Choose Us',href:'/#why-us'},
+  {label:'Our Founder',href:'/#founder'},
+ ]},
+ {label:'Gifting Categories',href:'/#what-we-do',children:images.categories.map(c=>({label:c.title,href:c.href}))},
+ {label:'Our Esteemed Clients',href:'/clients'},
+ {label:'Testimonials',href:'/testimonials'},
+ {label:'Contact Us',href:'/contact'},
+]
 // Clients shown on /clients. Add one entry per client; put logo files in public/images/clients/.
 // Example: { name: 'Acme Corp', logo: '/images/clients/acme.png' }. While empty, the page shows placeholder tiles.
 export const clients: { name: string; logo?: string }[] = []

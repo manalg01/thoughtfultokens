@@ -343,3 +343,21 @@ button.line-card__body:hover{box-shadow:0 26px 46px -24px rgba(32,34,31,.55)}
 .hero-stack__caption,.hero-editorial__foot>span,.side-note,.category-index__caption,.why-label,.founder-portrait__placeholder small,.founder-story .founder-sign,.journal-section-index,.journal-orbit__brand,.journal-orbit__center>a,.journal-orbit__image>span,.footer-links small,.client-wall__placeholder,.contact-direct>span,.gallery-hero__meta,.testimonial-card figcaption{font-family:var(--font-display),serif;font-weight:400}
 .journal-section-index{font-size:11px}
 @media(max-width:700px){.journal-section-index{font-size:10px}}
+/* Header dropdowns (About Us, Gifting Categories) */
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.desktop-nav .nav-dropdown__trigger{display:inline-flex;align-items:center;gap:4px}
+.nav-dropdown__trigger svg{transition:transform .25s;opacity:.6}
+.nav-dropdown.is-open .nav-dropdown__trigger svg{transform:rotate(180deg);opacity:1}
+.nav-dropdown__panel{position:absolute;top:100%;left:50%;z-index:40;margin-left:-120px;width:240px;padding-top:20px}
+.nav-dropdown__menu{display:flex;flex-direction:column;padding:10px;background:#fff;border:1px solid rgba(32,34,31,.09);border-radius:18px;box-shadow:0 24px 50px -24px rgba(32,34,31,.35)}
+.desktop-nav .nav-dropdown__menu a{display:block;padding:10px 14px;border-radius:10px;font:400 18px/1.2 var(--serif);letter-spacing:-.01em;text-transform:none;white-space:nowrap;color:var(--ink);transition:background .2s,color .2s,padding .25s}
+.desktop-nav .nav-dropdown__menu a:after{display:none}
+.desktop-nav .nav-dropdown__menu a:hover,.desktop-nav .nav-dropdown__menu a:focus-visible{background:#f3f0ea;color:#5f7f92;padding-left:19px;outline:none}
+.mobile-nav__group{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.mobile-nav__group a{flex:1;padding:16px 0;font:24px var(--serif)}
+.mobile-nav__group button{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:var(--ink);cursor:pointer}
+.mobile-nav__group button svg{transition:transform .25s}
+.mobile-nav__group button.is-open svg{transform:rotate(180deg)}
+.mobile-nav__sub{overflow:hidden;border-bottom:1px solid var(--line)}
+.mobile-nav__sub a{display:block;padding:11px 0 11px 18px;font:19px var(--serif);color:#5f625c}
+.mobile-nav__sub a:first-child{padding-top:14px}.mobile-nav__sub a:last-child{padding-bottom:16px}

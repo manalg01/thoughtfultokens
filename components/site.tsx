@@ -3,8 +3,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Image as ImageIcon, Menu, X } from 'lucide-react'
-import { nav, images, visualJournalItems, clients, testimonials } from '@/lib/data'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Image as ImageIcon, Menu, X } from 'lucide-react'
+import { nav, images, visualJournalItems, clients, testimonials, type NavItem } from '@/lib/data'
 
 export function Header() {
  const [scrolled,setScrolled]=useState(false), [open,setOpen]=useState(false)
@@ -12,11 +12,44 @@ export function Header() {
  const headerNav=nav
  return <header className={`site-header ${scrolled?'is-scrolled':''}`}><div className="nav-wrap">
   <Link className="wordmark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={64} height={52} priority/><Image className="brand-wordmark" src="/images/logo-wordmark.png" alt="" width={138} height={21} priority/></Link>
-  <nav className="desktop-nav" aria-label="Main navigation">{headerNav.map(x=><Link key={x.label} href={x.href}>{x.label}</Link>)}</nav>
+  <nav className="desktop-nav" aria-label="Main navigation">{headerNav.map(x=>x.children?<NavDropdown key={x.label} item={x}/>:<Link key={x.label} href={x.href}>{x.label}</Link>)}</nav>
   <Link className="nav-cta" href="/contact">Start with a thought <ArrowUpRight size={15}/></Link>
   <button className="menu-toggle" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
- </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}><Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link></motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Start with a thought <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
+ </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}>{x.children?<MobileNavGroup item={x} onNavigate={()=>setOpen(false)}/>:<Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link>}</motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Start with a thought <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
 }
+// Desktop dropdown: opens on hover or keyboard focus, closes on mouse-out, Escape or picking a link.
+function NavDropdown({item}:{item:NavItem}){
+ const [open,setOpen]=useState(false)
+ const closeTimer=useRef<number|undefined>(undefined)
+ const panelId=`nav-${useId().replace(/:/g,'')}`
+ const show=()=>{window.clearTimeout(closeTimer.current);setOpen(true)}
+ const hide=()=>{window.clearTimeout(closeTimer.current);closeTimer.current=window.setTimeout(()=>setOpen(false),140)}
+ useEffect(()=>()=>window.clearTimeout(closeTimer.current),[])
+ return <div className={`nav-dropdown${open?' is-open':''}`} onMouseEnter={show} onMouseLeave={hide} onFocus={show}
+  onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(false)}}
+  onKeyDown={e=>{if(e.key==='Escape'&&open){setOpen(false);e.currentTarget.querySelector<HTMLElement>('.nav-dropdown__trigger')?.focus()}}}>
+  <Link href={item.href} className="nav-dropdown__trigger" aria-expanded={open} aria-controls={panelId}>{item.label}<ChevronDown size={11} aria-hidden="true"/></Link>
+  <AnimatePresence>{open&&<motion.div id={panelId} className="nav-dropdown__panel" initial={{opacity:0,y:-6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:.18,ease:[.2,.7,.3,1]}}>
+   <div className="nav-dropdown__menu">{item.children?.map(c=><Link key={c.label} href={c.href} onClick={()=>setOpen(false)}>{c.label}</Link>)}</div>
+  </motion.div>}</AnimatePresence>
+ </div>
+}
+
+// Mobile menu group: the label goes to the section; the chevron expands the sub-links.
+function MobileNavGroup({item,onNavigate}:{item:NavItem,onNavigate:()=>void}){
+ const [open,setOpen]=useState(false)
+ const subId=`mnav-${useId().replace(/:/g,'')}`
+ return <>
+  <div className="mobile-nav__group">
+   <Link href={item.href} onClick={onNavigate}>{item.label}</Link>
+   <button type="button" className={open?'is-open':''} aria-expanded={open} aria-controls={subId} aria-label={`${open?'Hide':'Show'} ${item.label} links`} onClick={()=>setOpen(o=>!o)}><ChevronDown size={20}/></button>
+  </div>
+  <AnimatePresence initial={false}>{open&&<motion.div id={subId} className="mobile-nav__sub" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.25}}>
+   {item.children?.map(c=><Link key={c.label} href={c.href} onClick={onNavigate}>{c.label}</Link>)}
+  </motion.div>}</AnimatePresence>
+ </>
+}
+
 export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={78} height={64}/><Image className="brand-wordmark" src="/images/logo-wordmark-light.png" alt="" width={177} height={27}/></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href="mailto:hello@thoughtfultokens.in">hello@thoughtfultokens.in</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
 export function Photo({
  src,
