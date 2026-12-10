@@ -128,7 +128,7 @@ export function Hero(){
  useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setActive(i=>(i+1)%count),HERO_SLIDE_INTERVAL);return()=>window.clearInterval(timer)},[reduceMotion,count])
  const current=images.heroStack[active]
  return <section className="hero hero-editorial" id="top"><div className="hero-editorial__inner">
-  <div className="hero-side hero-side--left"><div className="hero-side__inner"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p className="hero-side__desc">Customised gifts for corporates, celebrations and every meaningful moment in between.</p></div></div>
+  <div className="hero-side hero-side--left"><div className="hero-side__inner"><h2 className="hero-side__title"><span>THOUGHTFUL</span><span>GIFTING.</span></h2><p className="hero-side__desc"><span>Your Gifts, Our Thoughts</span></p></div></div>
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
    {images.heroStack.map((img,i)=>{const depth=(i-active+count)%count,pose=heroCardPose(depth,count)
     return <motion.div key={img.src} className="hero-stack__card" aria-hidden={depth!==0} style={{zIndex:pose.zIndex}} initial={false} animate={pose.animate} transition={reduceMotion?{duration:0}:pose.leaving?{duration:1.1,times:[0,.45,1],ease:[.4,0,.2,1]}:{duration:1,ease:[.4,0,.2,1]}}>
