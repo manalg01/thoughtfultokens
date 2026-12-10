@@ -332,3 +332,14 @@ button.line-card__body:hover{box-shadow:0 26px 46px -24px rgba(32,34,31,.55)}
 #about{max-width:none}
 #about .story-intro{padding-left:0}
 #about .story-body{padding:0}
+/* Small section labels (ABOUT US, 01 — OUR STORY, …) in Alice */
+.eyebrow,.category-index__label,.founder-journey__label{font-family:var(--font-display),serif;font-weight:400;font-size:11px;letter-spacing:.1em}
+.founder-journey__label{font-size:11px!important}
+@media(max-width:700px){.eyebrow,.category-index__label,.founder-journey__label{font-size:10px}.founder-journey__label{font-size:10px!important}}
+/* About: only the "ABOUT US" label is larger; "01 — OUR STORY" stays the standard label size */
+#about .story-intro .eyebrow{font-size:15px}
+@media(max-width:700px){#about .story-intro .eyebrow{font-size:13px}}
+/* Every other small label / caption in Alice too (nav links and buttons keep the sans) */
+.hero-stack__caption,.hero-editorial__foot>span,.side-note,.category-index__caption,.why-label,.founder-portrait__placeholder small,.founder-story .founder-sign,.journal-section-index,.journal-orbit__brand,.journal-orbit__center>a,.journal-orbit__image>span,.footer-links small,.client-wall__placeholder,.contact-direct>span,.gallery-hero__meta,.testimonial-card figcaption{font-family:var(--font-display),serif;font-weight:400}
+.journal-section-index{font-size:11px}
+@media(max-width:700px){.journal-section-index{font-size:10px}}
