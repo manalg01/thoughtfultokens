@@ -13,9 +13,9 @@ export function Header() {
  return <header className={`site-header ${scrolled?'is-scrolled':''}`}><div className="nav-wrap">
   <Link className="wordmark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={64} height={52} priority/><Image className="brand-wordmark" src="/images/logo-wordmark.png" alt="" width={138} height={21} priority/></Link>
   <nav className="desktop-nav" aria-label="Main navigation">{headerNav.map(x=>x.children?<NavDropdown key={x.label} item={x}/>:<Link key={x.label} href={x.href}>{x.label}</Link>)}</nav>
-  <Link className="nav-cta" href="/contact">Start with a thought <ArrowUpRight size={15}/></Link>
+  <Link className="nav-cta" href="/contact">Let’s start a conversation <ArrowUpRight size={15}/></Link>
   <button className="menu-toggle" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
- </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}>{x.children?<MobileNavGroup item={x} onNavigate={()=>setOpen(false)}/>:<Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link>}</motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Start with a thought <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
+ </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}>{x.children?<MobileNavGroup item={x} onNavigate={()=>setOpen(false)}/>:<Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link>}</motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Let’s start a conversation <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
 }
 // Desktop dropdown: opens on hover or keyboard focus, closes on mouse-out, Escape or picking a link.
 function NavDropdown({item}:{item:NavItem}){
@@ -136,7 +136,7 @@ export function Hero(){
     </motion.div>})}
    <AnimatePresence initial={false}><motion.span key={current.label} className="hero-stack__caption" initial={reduceMotion?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.6,ease:[.4,0,.2,1]}}>{current.label}</motion.span></AnimatePresence>
   </div>
-  <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1><Link href="/contact" className="button-dark hero-side__cta">Start with a thought <ArrowRight size={15}/></Link></div>
+  <div className="hero-side hero-side--right"><h1><span>CURATE.</span><span>PERSONALIZE.</span><span>CELEBRATE.</span></h1></div>
   <div className="hero-editorial__foot"><span>THOUGHTFUL TOKENS™</span><ScrollRevealText className="hero-foot__tagline" text="MADE WITH MEANING. MADE TO BE USED. MADE TO BE REMEMBERED." from="#aeaba3" to="#111111" offset={['start 0.98','start 0.6']}/><a href="#about">Scroll to discover <ArrowDown size={13}/></a></div>
  </div></section>
 }

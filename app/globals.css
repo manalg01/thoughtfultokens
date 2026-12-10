@@ -361,3 +361,10 @@ button.line-card__body:hover{box-shadow:0 26px 46px -24px rgba(32,34,31,.55)}
 .mobile-nav__sub{overflow:hidden;border-bottom:1px solid var(--line)}
 .mobile-nav__sub a{display:block;padding:11px 0 11px 18px;font:19px var(--serif);color:#5f625c}
 .mobile-nav__sub a:first-child{padding-top:14px}.mobile-nav__sub a:last-child{padding-bottom:16px}
+/* Header: logo and CTA sit a little closer to the edges; larger "Thoughtful Tokens" wordmark */
+@media(min-width:1101px){.nav-wrap{padding:0 3vw}}
+@media(min-width:1001px) and (max-width:1100px){.nav-wrap{padding:0 2vw}}
+.site-header .brand-wordmark{height:29px}
+@media(max-width:1100px){.site-header .brand-wordmark{height:25px}}
+@media(min-width:701px) and (max-width:850px){.site-header .brand-wordmark{height:19px}}
+@media(max-width:700px){.site-header .brand-wordmark{height:21px}}
