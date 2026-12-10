@@ -321,3 +321,14 @@ button.line-card__body:hover{box-shadow:0 26px 46px -24px rgba(32,34,31,.55)}
 @media(max-width:1100px){.site-header .brand-wordmark{height:19px}}
 @media(min-width:701px) and (max-width:850px){.site-header .wordmark{gap:7px}.site-header .brand-mark{width:auto;height:38px}.site-header .brand-wordmark{height:15px}}
 @media(max-width:700px){.site-header .wordmark{gap:8px}.site-header .brand-mark{width:auto;height:40px}.site-header .brand-wordmark{height:17px}.footer-mark .brand-mark{height:54px}.footer-mark .brand-wordmark{height:23px}.spin-badge__logo{width:42px}}
+/* Hero left block: right-aligned toward the photo, first line level with "CURATE." */
+@media(min-width:701px){
+.hero-editorial .hero-side__inner{font-size:min(clamp(22px,3vw,46px),14.5cqi);top:calc(-.5 * (1.04em + 6px))}
+.hero-editorial .hero-side__title{align-items:flex-end;text-align:right}
+.hero-editorial .hero-side__desc{left:auto;right:0;text-align:right}
+}
+@media(min-width:701px) and (max-width:850px){.hero-editorial .hero-side__inner{font-size:min(18px,14.5cqi)}}
+/* 01 About: same left/right margins as 02 What we do */
+#about{max-width:none}
+#about .story-intro{padding-left:0}
+#about .story-body{padding:0}
