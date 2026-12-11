@@ -9,7 +9,7 @@ export default function Testimonials() {
  return (
   <>
    <section className="inner-hero">
-    <Eyebrow>THOUGHTFUL TOKENS™ / TESTIMONIALS</Eyebrow>
+    <Eyebrow>TESTIMONIALS</Eyebrow>
     <h1>Kind<br /><em>words.</em></h1>
     <p>Notes from the people we’ve had the pleasure of gifting with.</p>
    </section>

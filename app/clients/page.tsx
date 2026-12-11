@@ -9,7 +9,7 @@ export default function Clients() {
  return (
   <>
    <section className="inner-hero">
-    <Eyebrow>THOUGHTFUL TOKENS™ / OUR ESTEEMED CLIENTS</Eyebrow>
+    <Eyebrow>OUR ESTEEMED CLIENTS</Eyebrow>
     <h1>In good<br /><em>company.</em></h1>
     <p>A selection of brands, teams and people we’ve had the privilege of creating thoughtful gifts for.</p>
    </section>
