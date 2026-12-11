@@ -15,7 +15,7 @@ export const images = {
  // Each category links to a photo gallery at /gallery/<slug>. To fill a gallery, drop photos into
  // public/images/gallery/<slug>/ (jpg, png, webp or avif). They appear automatically, sorted by file name.
  categories: [
-  { n:'01', title:'Corporate Gifting', desc:'Thoughtfully curated gifts for employees, clients, partners and teams.', slug:'corporate-gifting', href:'/gallery/corporate-gifting', src:'https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=1100&q=85', alt:'Black gift boxes tied with gold satin ribbons' },
+  { n:'01', title:'Corporate Gifting', desc:'Thoughtfully curated gifts for employees, clients, partners and teams.', slug:'corporate-gifting', href:'/gallery/corporate-gifting', src:'/images/gallery/corporate-gifting/01-elephant-print-laptop-sleeve.jpg', alt:'Navy laptop sleeve printed with decorated Indian elephants' },
   { n:'02', title:'Mementos and Trophies', desc:'Unique and customised creations for conferences, corporate events, sports tournaments and special recognitions.', slug:'mementos-and-trophies', href:'/gallery/mementos-and-trophies', src:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1100&q=85', alt:'A keepsake displayed on a carved wooden pedestal' },
   { n:'03', title:'Occasions Gift', desc:'Customised hampers for life’s special moments – from birthdays and anniversaries to weddings and festivals.', slug:'occasions-gift', href:'/gallery/occasions-gift', src:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1100&q=85', alt:'A celebration gift with a gold ribbon and confetti' },
   { n:'04', title:'Kids Gift', desc:'Customised gifts and delightful return favours for little ones and teenagers.', slug:'kids-gift', href:'/gallery/kids-gift', src:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1100&q=85', alt:'A kraft-wrapped gift tied with a bright pink ribbon' },
@@ -33,7 +33,7 @@ export const images = {
   'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80'
  ]
 }
-const journalImage = (src: string) => { const url = new URL(src); url.searchParams.set('w', '520'); url.searchParams.set('q', '78'); return url.toString() }
+const journalImage = (src: string) => { if (src.startsWith('/')) return src; const url = new URL(src); url.searchParams.set('w', '520'); url.searchParams.set('q', '78'); return url.toString() }
 
 export const visualJournalItems = [
  { src: journalImage(images.hero.src), alt: 'A thoughtful gift box tied with a satin ribbon', label: 'Premium gift boxes', width: 150, height: 112, rotation: -5, orbitX: .37, orbitY: .35, startAngle: 0, duration: 24, delay: 0, objectPosition: 'center 52%' },
