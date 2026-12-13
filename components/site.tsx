@@ -390,7 +390,8 @@ function WashingLine({entries,direction,onOpen}:{entries:LineEntry[],direction:1
   const {w,card}=size
   const loop=slots*pitch
   const top=30,sag=clamp(w*.045,26,72),wave=reduceMotion?0:Math.min(7,w*.005)
-  const auto=reduceMotion?0:direction*(w<560?22:30)
+  // Drift speed in px per second (phones, then larger screens).
+  const auto=reduceMotion?0:direction*(w<560?66:90)
   const angle=new Float32Array(slots),spin=new Float32Array(slots)
   const yAt=(x:number,t:number)=>{const u=x/w,s=1-(2*u-1)**2;return top+sag*s+wave*Math.sin(u*7.5-t*.8)*Math.max(0,s)}
   let vel=auto,prevVel=auto,hover=false,visible=true,raf=0,last=0,t=0,ready=false
@@ -478,8 +479,9 @@ export function WashingLineGallery({items,label,emptySubtitle}:{items:LinePhoto[
  const [open,setOpen]=useState<number|null>(null)
  const list=items.length?items:Array.from({length:LINE_PLACEHOLDERS},()=>({src:'',alt:'',title:'Photo coming soon',subtitle:emptySubtitle}))
  const entries=list.map((photo,index)=>({photo,index}))
- // Lots of photos? Hang them on two lines drifting in opposite directions.
- const rows=entries.length>10?[entries.filter((_,i)=>i%2===0),entries.filter((_,i)=>i%2===1)]:[entries]
+ // Lots of photos? Hang them on two lines drifting in opposite directions: the first half on top, the rest below, so the order reads straight through.
+ const half=Math.ceil(entries.length/2)
+ const rows=entries.length>10?[entries.slice(0,half),entries.slice(half)]:[entries]
  return <div className="line-gallery" role="region" aria-label={label}>
   {rows.map((row,i)=><WashingLine key={i} entries={row} direction={i?-1:1} onOpen={setOpen}/>)}
   {items.length>0&&<Lightbox items={items} index={open} setIndex={setOpen} label={label}/>}
