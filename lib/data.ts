@@ -65,9 +65,46 @@ export const nav: NavItem[] = [
  {label:'Testimonials',href:'/testimonials'},
  {label:'Contact Us',href:'/contact'},
 ]
-// Clients shown on /clients. Add one entry per client; put logo files in public/images/clients/.
-// Example: { name: 'Acme Corp', logo: '/images/clients/acme.png' }. While empty, the page shows placeholder tiles.
-export const clients: { name: string; logo?: string }[] = []
+// Clients shown on /clients, in the order the client supplied them. Logo files live in public/images/clients/.
+// Example: { name: 'Acme Corp', logo: '/images/clients/26-acme.png' }. While empty, the page shows placeholder tiles.
+const clientLogo = (file: string) => `/images/clients/${file}.png`
+export const clients: { name: string; logo?: string }[] = [
+ { name: 'The Institute of Chartered Accountants of India', logo: clientLogo('01-icai') },
+ { name: 'The Raj. Tax Consultants’ Association, Jaipur', logo: clientLogo('02-raj-tax-consultants-association') },
+ { name: 'All India Federation of Tax Practitioners', logo: clientLogo('03-aiftp') },
+ { name: 'Tax Consultants’ Association, Jaipur', logo: clientLogo('04-tax-consultants-association-jaipur') },
+ { name: 'Kalani & Co. LLP', logo: clientLogo('05-kalani-and-co') },
+ { name: 'Jaipur Chartered Sports Club', logo: clientLogo('06-jaipur-chartered-sports-club') },
+ { name: 'Manglam BDL', logo: clientLogo('07-manglam-bdl') },
+ { name: 'Hotel Safari', logo: clientLogo('08-hotel-safari') },
+ { name: 'Ascend Capital', logo: clientLogo('09-ascend-capital') },
+ { name: 'Fit Body & Soul', logo: clientLogo('10-fit-body-and-soul') },
+ { name: 'Sagar', logo: clientLogo('11-sagar') },
+ { name: 'Shri Maheshwari Navyuvak Mandal, Jaipur', logo: clientLogo('12-maheshwari-navyuvak-mandal') },
+ { name: 'K R Memorial Hospital', logo: clientLogo('13-kr-memorial-hospital') },
+ { name: 'Synergy', logo: clientLogo('14-synergy') },
+ { name: 'Silver Studio', logo: clientLogo('15-silver-studio') },
+ { name: 'Wizard Group', logo: clientLogo('16-wizard-group') },
+ { name: 'Avenue Constructions', logo: clientLogo('17-avenue-constructions') },
+ { name: 'Jaipur Chartered Accountants’ Group', logo: clientLogo('18-jcag') },
+ { name: 'HC', logo: clientLogo('19-hc') },
+ { name: 'Imperial Group', logo: clientLogo('20-imperial-group') },
+ { name: 'LIFL', logo: clientLogo('21-lifl') },
+ { name: '3 Stocks', logo: clientLogo('22-3-stocks') },
+ { name: 'Digamber Finance', logo: clientLogo('23-digamber-finance') },
+ { name: 'On Board Deals', logo: clientLogo('24-on-board-deals') },
+ { name: 'Plazer', logo: clientLogo('25-plazer') },
+]
+// Clients without a logo, listed by name under the logo wall.
+export const otherClients: string[] = [
+ 'North West Jaipur CPE Study Circle',
+ 'Akhil Bhartiya Khandelwal Vaishya Yuva Jagriti Sangh',
+ 'Shree Nirmal Vivek Special School',
+ 'Crown Tours & Travels',
+ 'GHP Indralok Housing Society',
+ 'Unistone Jewels',
+ 'Krishna Kunj Welfare Association',
+]
 
 // Testimonials shown on /testimonials. Add real quotes only, with the person's permission.
 // Example: { quote: 'The hampers were beautiful…', name: 'Priya Sharma', role: 'HR Lead, Acme Corp' }
