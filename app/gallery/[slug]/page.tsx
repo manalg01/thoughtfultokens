@@ -9,9 +9,13 @@ import { images } from '@/lib/data'
 
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i
 
+// The leading number only sets the order and is dropped from the caption.
+// "02 - Diary, Pen and Mug Set.jpg" -> "Diary, Pen and Mug Set" (names with capitals are shown exactly as written).
 // "02-brass-desk-clock.jpg" -> "Brass Desk Clock". Files named only with numbers become "Piece 01".
 function captionFrom(file: string, i: number) {
- const words = file.replace(IMAGE_FILE, '').replace(/^[\d\s._-]+/, '').replace(/[-_]+/g, ' ').trim()
+ const name = file.replace(IMAGE_FILE, '').replace(/^\d+(?:[\s._-]+|$)/, '').trim()
+ if (/[A-Z]/.test(name)) return name
+ const words = name.replace(/[-_]+/g, ' ').trim()
  return words ? words.replace(/(^|\s)\S/g, ch => ch.toUpperCase()) : `Piece ${String(i + 1).padStart(2, '0')}`
 }
 
