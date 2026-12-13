@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Image as ImageIcon, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Image as ImageIcon, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, clients, testimonials, type NavItem } from '@/lib/data'
 
 export function Header() {
@@ -348,15 +348,26 @@ function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|n
   const overflow=document.body.style.overflow;document.body.style.overflow='hidden'
   return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=overflow}
  },[isOpen,count,setIndex])
- const step=(d:number)=>(e:React.MouseEvent)=>{e.stopPropagation();setIndex(i=>i===null?i:(i+d+count)%count)}
+ // Keep the highlighted thumbnail in view as the photo changes (tap, arrow keys).
+ const thumbRefs=useRef<(HTMLButtonElement|null)[]>([])
+ useEffect(()=>{if(index!==null)thumbRefs.current[index]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduceMotion?'auto':'smooth'})},[index,reduceMotion])
+ const stop=(e:React.MouseEvent)=>e.stopPropagation()
+ // The open photo sits large, with every photo in the gallery as a thumbnail grid beside it (a strip below it on phones).
  return <AnimatePresence>{index!==null&&items[index]&&<motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={label} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.25}} onClick={()=>setIndex(null)}>
   <button type="button" className="lightbox__btn lightbox__close" aria-label="Close" onClick={()=>setIndex(null)}><X size={20}/></button>
-  {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--prev" aria-label="Previous image" onClick={step(-1)}><ChevronLeft size={22}/></button>}
-  <AnimatePresence mode="wait" initial={false}><motion.div key={index} className="lightbox__media" onClick={e=>e.stopPropagation()} initial={reduceMotion?false:{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.97}} transition={{duration:.3,ease:[.4,0,.2,1]}}>
-   <Image src={items[index].src} alt={items[index].alt} fill sizes="92vw" style={{objectFit:'contain'}}/>
-  </motion.div></AnimatePresence>
-  <p className="lightbox__caption">{items[index].title}<span>{index+1} / {count}</span></p>
-  {count>1&&<button type="button" className="lightbox__btn lightbox__nav lightbox__nav--next" aria-label="Next image" onClick={step(1)}><ChevronRight size={22}/></button>}
+  <div className={`lightbox__layout${count>1?'':' lightbox__layout--single'}`}>
+   <div className="lightbox__stage">
+    <AnimatePresence mode="wait" initial={false}><motion.div key={index} className="lightbox__media" onClick={stop} initial={reduceMotion?false:{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.97}} transition={{duration:.3,ease:[.4,0,.2,1]}}>
+     <Image src={items[index].src} alt={items[index].alt} fill sizes="(max-width: 700px) 94vw, 70vw" style={{objectFit:'contain'}}/>
+    </motion.div></AnimatePresence>
+    <p className="lightbox__caption" onClick={stop}>{items[index].title}<span>{index+1} / {count}</span></p>
+   </div>
+   {count>1&&<ul className="lightbox__grid" aria-label="All photos" onClick={stop}>{items.map((item,i)=><li key={item.src}>
+    <button type="button" ref={el=>{thumbRefs.current[i]=el}} className={i===index?'is-active':undefined} aria-label={`View ${item.title}`} aria-current={i===index||undefined} onClick={()=>setIndex(i)}>
+     <Image src={item.src} alt="" fill sizes="120px" style={{objectFit:'cover'}}/>
+    </button>
+   </li>)}</ul>}
+  </div>
  </motion.div>}</AnimatePresence>
 }
 
