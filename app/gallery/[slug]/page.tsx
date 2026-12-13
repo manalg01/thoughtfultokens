@@ -1,36 +1,10 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 import { Eyebrow, WashingLineGallery } from '@/components/site'
 import { images } from '@/lib/data'
-
-const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i
-
-// The leading number only sets the order and is dropped from the caption.
-// "02 - Diary, Pen and Mug Set.jpg" -> "Diary, Pen and Mug Set" (names with capitals are shown exactly as written).
-// "02-brass-desk-clock.jpg" -> "Brass Desk Clock". Files named only with numbers become "Piece 01".
-function captionFrom(file: string, i: number) {
- const name = file.replace(IMAGE_FILE, '').replace(/^\d+(?:[\s._-]+|$)/, '').trim()
- if (/[A-Z]/.test(name)) return name
- const words = name.replace(/[-_]+/g, ' ').trim()
- return words ? words.replace(/(^|\s)\S/g, ch => ch.toUpperCase()) : `Piece ${String(i + 1).padStart(2, '0')}`
-}
-
-// Photos are read from public/images/gallery/<slug>/, so adding a file is all it takes to show it.
-function galleryFiles(slug: string) {
- const dir = path.join(process.cwd(), 'public', 'images', 'gallery', slug)
- try {
-  return fs
-   .readdirSync(dir)
-   .filter(file => IMAGE_FILE.test(file))
-   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
- } catch {
-  return []
- }
-}
+import { galleryProducts } from '@/lib/products'
 
 const findCategory = (slug: string) => images.categories.find(c => c.slug === slug)
 
@@ -47,10 +21,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function GalleryPage({ params }: { params: { slug: string } }) {
  const category = findCategory(params.slug)
  if (!category) notFound()
- const items = galleryFiles(category.slug).map((file, i) => {
-  const title = captionFrom(file, i)
-  return { src: `/images/gallery/${category.slug}/${encodeURIComponent(file)}`, alt: `${title} — ${category.title}`, title, subtitle: category.title }
- })
+ const items = galleryProducts(category).map(p => ({ src: p.src, alt: p.alt, title: p.title, subtitle: p.category }))
  const words = category.title.split(' ')
  const last = words.pop()
  const others = images.categories.filter(c => c.slug !== category.slug)

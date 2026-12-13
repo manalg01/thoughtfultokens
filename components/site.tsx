@@ -1,10 +1,13 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect, useId, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useId, useRef, useState } from 'react'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Image as ImageIcon, Menu, X } from 'lucide-react'
 import { nav, images, visualJournalItems, clients, testimonials, type NavItem } from '@/lib/data'
+import { SiteSearch } from '@/components/search'
+import { lockScroll } from '@/lib/scroll-lock'
 
 export function Header() {
  const [scrolled,setScrolled]=useState(false), [open,setOpen]=useState(false)
@@ -13,7 +16,7 @@ export function Header() {
  return <header className={`site-header ${scrolled?'is-scrolled':''}`}><div className="nav-wrap">
   <Link className="wordmark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={64} height={52} priority/><Image className="brand-wordmark" src="/images/logo-wordmark.png" alt="" width={138} height={21} priority/></Link>
   <nav className="desktop-nav" aria-label="Main navigation">{headerNav.map(x=>x.children?<NavDropdown key={x.label} item={x}/>:<Link key={x.label} href={x.href}>{x.label}</Link>)}</nav>
-  <Link className="nav-cta" href="/contact">Let’s start a conversation <ArrowUpRight size={15}/></Link>
+  <div className="nav-actions"><SiteSearch/><Link className="nav-cta" href="/contact">Let’s start a conversation <ArrowUpRight size={15}/></Link></div>
   <button className="menu-toggle" aria-label={open?'Close menu':'Open menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
  </div><AnimatePresence>{open&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} aria-label="Mobile navigation">{headerNav.map((x,i)=><motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:i*.04}} key={x.label}>{x.children?<MobileNavGroup item={x} onNavigate={()=>setOpen(false)}/>:<Link href={x.href} onClick={()=>setOpen(false)}>{x.label}<ArrowUpRight size={17}/></Link>}</motion.div>)}<Link className="mobile-cta" href="/contact" onClick={()=>setOpen(false)}>Let’s start a conversation <ArrowRight size={16}/></Link></motion.nav>}</AnimatePresence></header>
 }
@@ -345,8 +348,8 @@ function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|n
   if(!isOpen)return
   const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setIndex(null);else if(e.key==='ArrowRight')setIndex(i=>i===null?i:(i+1)%count);else if(e.key==='ArrowLeft')setIndex(i=>i===null?i:(i-1+count)%count)}
   document.addEventListener('keydown',onKey)
-  const overflow=document.body.style.overflow;document.body.style.overflow='hidden'
-  return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=overflow}
+  const unlock=lockScroll()
+  return()=>{document.removeEventListener('keydown',onKey);unlock()}
  },[isOpen,count,setIndex])
  // Keep the highlighted thumbnail in view as the photo changes (tap, arrow keys).
  const thumbRefs=useRef<(HTMLButtonElement|null)[]>([])
@@ -486,8 +489,20 @@ function WashingLine({entries,direction,onOpen}:{entries:LineEntry[],direction:1
 
 const LINE_TINTS=['#ebe5da','#e5e8e3','#efe5e0','#e3e6ea','#ece7dc','#e8e1db']
 const LINE_PLACEHOLDERS=8
+// A search result links to "?photo=12": open that photo (counting from 1) as soon as the gallery loads.
+function OpenPhotoFromLink({count,onOpen}:{count:number,onOpen:(i:number)=>void}){
+ const photo=useSearchParams().get('photo')
+ useEffect(()=>{const n=Number(photo);if(Number.isInteger(n)&&n>=1&&n<=count)onOpen(n-1)},[photo,count,onOpen])
+ return null
+}
 export function WashingLineGallery({items,label,emptySubtitle}:{items:LinePhoto[],label:string,emptySubtitle:string}){
- const [open,setOpen]=useState<number|null>(null)
+ const [open,setOpenState]=useState<number|null>(null)
+ const router=useRouter(), pathname=usePathname()
+ // Closing a photo opened from a link drops "?photo=" so the same search result can open it again.
+ const setOpen=useCallback<React.Dispatch<React.SetStateAction<number|null>>>(v=>{
+  setOpenState(v)
+  if(v===null&&new URLSearchParams(window.location.search).has('photo'))router.replace(pathname,{scroll:false})
+ },[router,pathname])
  const list=items.length?items:Array.from({length:LINE_PLACEHOLDERS},()=>({src:'',alt:'',title:'Photo coming soon',subtitle:emptySubtitle}))
  const entries=list.map((photo,index)=>({photo,index}))
  // Lots of photos? Hang them on two lines drifting in opposite directions: the first half on top, the rest below, so the order reads straight through.
@@ -495,6 +510,6 @@ export function WashingLineGallery({items,label,emptySubtitle}:{items:LinePhoto[
  const rows=entries.length>10?[entries.slice(0,half),entries.slice(half)]:[entries]
  return <div className="line-gallery" role="region" aria-label={label}>
   {rows.map((row,i)=><WashingLine key={i} entries={row} direction={i?-1:1} onOpen={setOpen}/>)}
-  {items.length>0&&<Lightbox items={items} index={open} setIndex={setOpen} label={label}/>}
+  {items.length>0&&<><Lightbox items={items} index={open} setIndex={setOpen} label={label}/><Suspense fallback={null}><OpenPhotoFromLink count={items.length} onOpen={setOpenState}/></Suspense></>}
  </div>
 }

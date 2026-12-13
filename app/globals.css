@@ -457,3 +457,46 @@ body :not(.hero):not(.hero *){font-weight:400!important;font-synthesis-weight:no
 main :is(h1,h2,h3,.story-lead,.story-closing,.why-closing,.founder-lead,.founder-quote,.founder-closing,.founder-sign span,.clients-intro>p,.client-wall__name,.clients-closing p,.testimonial-card blockquote,.testimonial-empty__text,.gallery-more a):not(.hero *){-webkit-text-stroke:.012em var(--text-bg)}
 /* The blue "with beauty / by nature / at every scale" lines under the Why choose us pillars have no outline. */
 .why-pillar p{-webkit-text-stroke:0}
+
+/* Search: a round button beside the header CTA opens a full-screen panel of matching products. */
+.nav-actions{justify-self:end;display:flex;align-items:center;gap:10px}
+.search-toggle{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(32,34,31,.22);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.search-toggle:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.search-toggle:focus-visible,.search-panel button:focus-visible,.search-panel a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* Between phone and laptop the menu fills the header, so the CTA steps aside (Contact Us stays in the menu). */
+@media(min-width:701px) and (max-width:1080px){.nav-actions .nav-cta{display:none}}
+@media(min-width:701px) and (max-width:850px){.search-toggle{width:32px;height:32px}.search-toggle svg{width:14px;height:14px}}
+@media(max-width:700px){.nav-wrap,.is-scrolled .nav-wrap{grid-template-columns:1fr auto auto}.nav-actions{gap:0}.search-toggle{width:auto;height:auto;padding:6px;border:0}.search-toggle svg{width:21px;height:21px}}
+.search-panel{position:fixed;inset:0;z-index:90;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;font-family:var(--font-sans),Arial,sans-serif}
+.search-panel__inner{max-width:1320px;margin:0 auto;padding:0 5vw 90px}
+.search-panel__bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:14px;padding:30px 0 16px;border-bottom:1px solid var(--ink);background:var(--paper)}
+.search-panel__bar>svg{flex:none;color:var(--muted)}
+.search-panel__bar input{flex:1;min-width:0;padding:4px 0;border:0;border-radius:0;background:transparent;outline:none;color:var(--ink);font:400 clamp(20px,2.1vw,30px)/1.2 var(--serif);letter-spacing:-.01em;-webkit-text-stroke:.012em #f7f5f0;-webkit-appearance:none;appearance:none}
+.search-panel__bar input::placeholder{color:#a9a69e}
+.search-panel__bar input::-webkit-search-cancel-button{display:none}
+.search-panel__clear{flex:none;padding:6px 4px;border:0;background:none;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.search-panel__clear:hover{color:var(--ink)}
+.search-panel__close{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(32,34,31,.22);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.search-panel__close:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.search-panel__status{min-height:1em;margin:20px 0 28px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.search-panel__start{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(40px,8vw,120px);padding-top:16px}
+.search-panel__start .eyebrow{margin-bottom:20px}
+.search-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.search-chips button{padding:11px 18px;border-radius:999px;border:1px solid rgba(32,34,31,.2);background:rgba(255,255,255,.5);color:var(--ink);font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.search-chips button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.search-categories{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.search-categories a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font:400 21px var(--serif);-webkit-text-stroke:.012em #f7f5f0;transition:padding .25s}
+.search-categories a:hover{padding-left:8px}
+.search-panel__empty{max-width:520px;padding-top:24px}
+.search-panel__empty p{margin:0 0 12px;font:400 clamp(26px,3vw,38px)/1.15 var(--serif);-webkit-text-stroke:.012em #f7f5f0}
+.search-panel__empty span{display:block;margin-bottom:26px;line-height:1.7;color:#656761}
+.search-panel__empty a{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid rgba(32,34,31,.22);font-size:10px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+.search-panel__empty a:hover{background:var(--ink);color:var(--paper)}
+.search-results{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:36px 20px}
+.search-results a{display:block}
+.search-results__img{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#e8e3d9}
+.search-results__img img{transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.search-results a:hover .search-results__img img{transform:scale(1.04)}
+.search-results h3{margin:13px 0 5px;font:400 19px/1.25 var(--serif);-webkit-text-stroke:.012em #f7f5f0}
+.search-results p{margin:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:700px){.search-panel__inner{padding:0 5vw 60px}.search-panel__bar{gap:12px;padding:16px 0 12px}.search-panel__bar>svg{width:18px;height:18px}.search-panel__close{width:36px;height:36px}.search-panel__status{margin:16px 0 20px}.search-panel__start{grid-template-columns:1fr;gap:40px;padding-top:4px}.search-chips button{padding:10px 15px}.search-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.search-results h3{font-size:16px;margin-top:10px}}
