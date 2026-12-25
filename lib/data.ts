@@ -8,8 +8,8 @@ export const images = {
   { src:'/images/hero/05-birthday-hanging-frame.jpg', alt:'A pine wood hanging birthday frame with a photo and a personal message', label:'Personal celebrations' },
   { src:'/images/hero/06-memories-medal-board.jpg', alt:'A wooden memories board with a crossword, photo and three hanging medals', label:'Keepsakes to treasure' },
  ],
- // Founder portrait: put the photo in public/images (e.g. founder.jpg) and set src to '/images/founder.jpg'.
- founder: { src: '' as string, alt: 'Sneha, founder of Thoughtful Tokens' },
+ // Founder portrait: public/images/founder.jpg, pre-cropped to 4:5 for the arched frame.
+ founder: { src: '/images/founder.jpg' as string, alt: 'Sneha, founder of Thoughtful Tokens' },
  story: { src: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1400&q=85', alt: 'A hand-tied gift with a soft ribbon' },
  detail: { src: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1400&q=85', alt: 'Carefully arranged gift packaging' },
  // Each category links to a photo gallery at /gallery/<slug>. To fill a gallery, drop photos into
