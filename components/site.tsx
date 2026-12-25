@@ -135,7 +135,8 @@ export function Hero(){
   <div className="hero-stack" aria-label="A changing collection of Thoughtful Tokens gift imagery">
    {images.heroStack.map((img,i)=>{const depth=(i-active+count)%count,pose=heroCardPose(depth,count)
     return <motion.div key={img.src} className="hero-stack__card" aria-hidden={depth!==0} style={{zIndex:pose.zIndex}} initial={false} animate={pose.animate} transition={reduceMotion?{duration:0}:pose.leaving?{duration:1.1,times:[0,.45,1],ease:[.4,0,.2,1]}:{duration:1,ease:[.4,0,.2,1]}}>
-     <Image src={img.src} alt={depth===0?img.alt:''} fill priority={i===0} sizes="(max-width: 700px) 76vw, (max-width: 1100px) 38vw, 32vw" />
+     {img.fit==='contain'&&<Image src={img.src} alt="" fill className="hero-stack__backdrop" sizes="(max-width: 700px) 38vw, 16vw" />}
+     <Image src={img.src} alt={depth===0?img.alt:''} fill priority={i===0} className={img.fit==='contain'?'hero-stack__contain':undefined} sizes="(max-width: 700px) 76vw, (max-width: 1100px) 38vw, 32vw" />
     </motion.div>})}
    <AnimatePresence initial={false}><motion.span key={current.label} className="hero-stack__caption" initial={reduceMotion?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.6,ease:[.4,0,.2,1]}}>{current.label}</motion.span></AnimatePresence>
   </div>

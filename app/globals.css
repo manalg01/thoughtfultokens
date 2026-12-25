@@ -35,6 +35,8 @@ html,body{max-width:100%;overflow-x:clip}
 .hero-stack{position:relative;width:100%;aspect-ratio:.84;max-height:min(59svh,570px);justify-self:center;isolation:isolate;}
 .hero-stack__card{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#e8e3d9;box-shadow:0 20px 44px rgba(44,43,39,.14);transform-origin:50% 55%;will-change:transform,opacity;}
 .hero-stack__card img{object-fit:cover;object-position:center 52%;}
+.hero-stack__card img.hero-stack__backdrop{object-fit:cover;filter:blur(22px) saturate(1.1);transform:scale(1.2);opacity:.85}
+.hero-stack__card img.hero-stack__contain{object-fit:contain;object-position:center}
 .hero-stack__caption{position:absolute;z-index:20;bottom:15px;color:#fff;text-shadow:0 1px 7px rgba(0,0,0,.4);font-size:8px;letter-spacing:.14em;text-transform:uppercase;}
 .hero-stack__caption{left:17px;}
 .hero-editorial__foot{position:absolute;bottom:20px;left:2vw;right:2vw;display:flex;justify-content:space-between;align-items:center;color:#72736d;font-size:8px;letter-spacing:.15em;}

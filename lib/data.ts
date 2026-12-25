@@ -1,12 +1,12 @@
 export const images = {
  hero: { src: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=2200&q=88', alt: 'A thoughtfully wrapped gift, ready to be given' },
  heroStack: [
-  { src:'https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=1200&q=85', alt:'A refined gift box tied with a ribbon', label:'Thoughtful details' },
-  { src:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=85', alt:'A colorful wrapped gift ready to be shared', label:'A moment to celebrate' },
-  { src:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1200&q=85', alt:'A curated gift arrangement with personal touches', label:'Made personal' },
-  { src:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85', alt:'Carefully arranged lifestyle objects and keepsakes', label:'Useful, beautifully chosen' },
-  { src:'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85', alt:'Stationery and keepsakes arranged with care', label:'Little things, lasting meaning' },
-  { src:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85', alt:'A considered assortment for a thoughtful gift', label:'Curated with intention' },
+  { src:'/images/hero/01-golden-jubilee-memento.jpg', alt:'A golden jubilee memento with a gold acrylic 50 years plaque and a camel holding a globe', label:'Mementos for milestones', fit:'contain' },
+  { src:'/images/hero/02-travel-gift-kit.jpg', alt:'A blue gift box with a tumbler, cross body bag, passport cover, travel adapter and luggage tag', label:'Curated travel kits', fit:'contain' },
+  { src:'/images/hero/03-corporate-diary-mug-set.jpg', alt:'A branded corporate gift box with a personalised diary, pen and mug', label:'Branded corporate sets' },
+  { src:'/images/hero/04-cricket-tournament-trophy.jpg', alt:'A best fielder cricket league trophy with a printed glass mug, hanging frame and clock', label:'Tournament trophies', fit:'contain' },
+  { src:'/images/hero/05-birthday-hanging-frame.jpg', alt:'A pine wood hanging birthday frame with a photo and a personal message', label:'Personal celebrations' },
+  { src:'/images/hero/06-memories-medal-board.jpg', alt:'A wooden memories board with a crossword, photo and three hanging medals', label:'Keepsakes to treasure' },
  ],
  // Founder portrait: put the photo in public/images (e.g. founder.jpg) and set src to '/images/founder.jpg'.
  founder: { src: '' as string, alt: 'Sneha, founder of Thoughtful Tokens' },
