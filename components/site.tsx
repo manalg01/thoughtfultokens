@@ -179,7 +179,7 @@ export function JournalGrid(){
    const initialX=x[0]??0,initialY=y[0]??0
    return <motion.div className="journal-orbit__traveler" key={`${item.label}-${index}`} initial={reduceMotion?false:{opacity:0,x:initialX,y:initialY,scale:.88}} animate={reduceMotion?{opacity:1,x:initialX,y:initialY,scale:.97}:{opacity:inView?visibility:0,x:inView?x:initialX,y:inView?y:initialY,scale:inView?depth:.88}} transition={{opacity:{duration:.7,delay:item.delay},scale:reduceMotion?{duration:.3}:{duration:item.duration,ease:'linear',repeat:Infinity,delay:item.delay},x:{duration:item.duration,ease:'linear',repeat:reduceMotion?0:Infinity,delay:item.delay},y:{duration:item.duration,ease:'linear',repeat:reduceMotion?0:Infinity,delay:item.delay}}} style={{left:'50%',top:'50%',zIndex:Math.round(Math.sin(angle(0))*2+3)}}>
     <motion.a className="journal-orbit__image" href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer" aria-label={`${item.label} — view Thoughtful Tokens on Instagram`} whileHover={reduceMotion?{scale:1.05}:{scale:1.07}} transition={{duration:.3,ease:[.22,1,.36,1]}} style={{width:`min(${item.width}px, var(--journal-image-max))`,height:`min(${item.height}px, var(--journal-image-max-height))`,rotate:`${item.rotation}deg`}}>
-     <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 92px, (max-width: 1100px) 120px, 154px" style={{objectFit:'cover',objectPosition:item.objectPosition}}/>
+     <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 116px, (max-width: 1100px) 160px, 200px" style={{objectFit:'cover',objectPosition:item.objectPosition}}/>
      <span>{item.label}</span>
     </motion.a>
    </motion.div>

@@ -1,4 +1,5 @@
 // Server-only: reads the gallery photo folders. Every photo is a product, named by its file.
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { images } from '@/lib/data'
@@ -30,13 +31,27 @@ function galleryFiles(slug: string) {
  }
 }
 
+// A short fingerprint of the photo's bytes, added to its URL ("?v=1a2b3c4d"). Photos get renumbered and
+// replaced under names that were used before; without this, browsers and the image cache keep showing the
+// picture that used to have that name (one photo appearing twice, another missing).
+function fingerprint(slug: string, file: string) {
+ const bytes = fs.readFileSync(path.join(process.cwd(), 'public', 'images', 'gallery', slug, file))
+ return crypto.createHash('md5').update(bytes).digest('hex').slice(0, 8)
+}
+
+// The file name as it goes in a URL. Commas and plus signs stay as they are: Next's static file server looks
+// "Diary%2C Pen" up literally and answers 404, so "25 - Diary, Pen and Tumbler Set.jpg" never showed.
+function fileUrlName(file: string) {
+ return encodeURIComponent(file).replace(/%2C/gi, ',').replace(/%2B/gi, '+')
+}
+
 // One category's photos in gallery order. href opens that photo in its gallery (?photo= counts from 1).
 export function galleryProducts(category: { slug: string, title: string }): Product[] {
  return galleryFiles(category.slug).map((file, i) => {
   const title = captionFrom(file, i)
   return {
    title,
-   src: `/images/gallery/${category.slug}/${encodeURIComponent(file)}`,
+   src: `/images/gallery/${category.slug}/${fileUrlName(file)}?v=${fingerprint(category.slug, file)}`,
    alt: `${title} — ${category.title}`,
    category: category.title,
    href: `/gallery/${category.slug}?photo=${i + 1}`,
