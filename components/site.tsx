@@ -206,7 +206,8 @@ export function CategoryIndex(){
     <AnimatePresence initial={false}>
      <motion.div key={current.n} className="category-index__image" initial={reduceMotion?false:{clipPath:'inset(0% 0% 100% 0%)',zIndex:2}} animate={{clipPath:'inset(0% 0% 0% 0%)',zIndex:2}} exit={{zIndex:1,transition:{duration:1.1}}} transition={{duration:1,ease:[.65,0,.35,1]}}>
       <motion.div className="category-index__zoom" initial={reduceMotion?false:{scale:1.14}} animate={{scale:1}} transition={{duration:1.6,ease:[.2,.7,.3,1]}}>
-       <Image src={current.src} alt={current.alt} fill sizes="(max-width: 700px) 90vw, 40vw"/>
+       {current.fit==='contain'&&<Image src={current.src} alt="" fill className="category-index__backdrop" sizes="(max-width: 700px) 45vw, 20vw"/>}
+       <Image src={current.src} alt={current.alt} fill className={current.fit==='contain'?'category-index__contain':undefined} sizes="(max-width: 700px) 90vw, 40vw"/>
       </motion.div>
      </motion.div>
     </AnimatePresence>
