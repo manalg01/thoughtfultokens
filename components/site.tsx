@@ -213,7 +213,7 @@ export function CategoryIndex(){
    </div>
   </div>
   <div className="category-index__list">
-   <p className="category-index__label">Explore our five distinctive categories</p>
+   <p className="category-index__label">Explore our six distinctive categories</p>
    <ol>{categories.map((c,i)=><li key={c.n} className={i===active?'is-active':''}>
     <Link href={c.href} className="category-row" onMouseEnter={()=>select(i)} onFocus={()=>select(i)}>
      <span className="category-row__thumb"><Image src={c.src} alt="" fill sizes="90vw"/></span>

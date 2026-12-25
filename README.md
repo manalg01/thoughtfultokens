@@ -12,6 +12,7 @@ The site introduces Thoughtful Tokens and its gifting services through a visual 
 
 - **Corporate Gifting** — Gifts curated for businesses, teams, employees, and clients.
 - **Mementos** — Keepsakes for milestones, events, and meaningful occasions.
+- **Trophies** — Customised trophies and awards for tournaments, events, and achievements.
 - **Kids and Teens Gifts** — Thoughtfully selected gifts for children and teenagers.
 - **Occasion Gifts** — Gifts for celebrations, festivals, and special moments.
 - **Customized Gifts** — Personalized gifting options tailored to individual or business needs.
