@@ -497,7 +497,7 @@ function OpenPhotoFromLink({count,onOpen}:{count:number,onOpen:(i:number)=>void}
  useEffect(()=>{const n=Number(photo);if(Number.isInteger(n)&&n>=1&&n<=count)onOpen(n-1)},[photo,count,onOpen])
  return null
 }
-export function WashingLineGallery({items,label,emptySubtitle}:{items:LinePhoto[],label:string,emptySubtitle:string}){
+export function WashingLineGallery({items,label,emptySubtitle,oneLine=false}:{items:LinePhoto[],label:string,emptySubtitle:string,oneLine?:boolean}){
  const [open,setOpenState]=useState<number|null>(null)
  const router=useRouter(), pathname=usePathname()
  // Closing a photo opened from a link drops "?photo=" so the same search result can open it again.
@@ -508,8 +508,9 @@ export function WashingLineGallery({items,label,emptySubtitle}:{items:LinePhoto[
  const list=items.length?items:Array.from({length:LINE_PLACEHOLDERS},()=>({src:'',alt:'',title:'Photo coming soon',subtitle:emptySubtitle}))
  const entries=list.map((photo,index)=>({photo,index}))
  // Lots of photos? Hang them on two lines drifting in opposite directions: the first half on top, the rest below, so the order reads straight through.
+ // A category with oneLine set keeps every photo on a single line however many there are.
  const half=Math.ceil(entries.length/2)
- const rows=entries.length>10?[entries.slice(0,half),entries.slice(half)]:[entries]
+ const rows=entries.length>10&&!oneLine?[entries.slice(0,half),entries.slice(half)]:[entries]
  return <div className="line-gallery" role="region" aria-label={label}>
   {rows.map((row,i)=><WashingLine key={i} entries={row} direction={i?-1:1} onOpen={setOpen}/>)}
   {items.length>0&&<><Lightbox items={items} index={open} setIndex={setOpen} label={label}/><Suspense fallback={null}><OpenPhotoFromLink count={items.length} onOpen={setOpenState}/></Suspense></>}

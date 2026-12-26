@@ -41,7 +41,7 @@ export default function GalleryPage({ params }: { params: { slug: string } }) {
     </div>
    </section>
 
-   <WashingLineGallery items={items} label={`${category.title} gallery`} emptySubtitle={category.title} />
+   <WashingLineGallery items={items} label={`${category.title} gallery`} emptySubtitle={category.title} oneLine={'oneLine' in category && category.oneLine} />
 
    <nav className="gallery-more" aria-label="Other gifting categories">
     <Eyebrow>MORE CATEGORIES</Eyebrow>
