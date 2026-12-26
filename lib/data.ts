@@ -53,6 +53,16 @@ export const visualJournalItems = [
 // Main menu. Items with `children` open a dropdown (desktop) or an expandable group (mobile menu).
 export type NavLink = { label: string; href: string }
 export type NavItem = NavLink & { children?: NavLink[] }
+// Phone, email, address and Instagram, used by the Contact page and the footer.
+const address = ['141, Vrindavan Vihar,', 'DCM, Ajmer Road,', 'Jaipur, Rajasthan – 302019']
+export const contactDetails = {
+ phones: [{ label: '98298-88814', href: 'tel:+919829888814' }, { label: '95710-08844', href: 'tel:+919571008844' }],
+ email: 'thoughtfultokenspvt@gmail.com',
+ address,
+ mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.join(' '))}`,
+ instagram: { handle: '@thoughtfultokenspvt.ltd', href: 'https://www.instagram.com/thoughtfultokenspvt.ltd/' },
+}
+
 export const nav: NavItem[] = [
  {label:'Home',href:'/'},
  {label:'About Us',href:'/#about',children:[

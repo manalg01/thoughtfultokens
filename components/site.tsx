@@ -5,7 +5,7 @@ import { Suspense, useCallback, useEffect, useId, useRef, useState } from 'react
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Image as ImageIcon, Menu, X } from 'lucide-react'
-import { nav, images, visualJournalItems, clients, testimonials, type NavItem } from '@/lib/data'
+import { nav, images, visualJournalItems, clients, testimonials, contactDetails, type NavItem } from '@/lib/data'
 import { SiteSearch } from '@/components/search'
 import { lockScroll } from '@/lib/scroll-lock'
 
@@ -53,7 +53,7 @@ function MobileNavGroup({item,onNavigate}:{item:NavItem,onNavigate:()=>void}){
  </>
 }
 
-export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={78} height={64}/><Image className="brand-wordmark" src="/images/logo-wordmark-light.png" alt="" width={177} height={27}/></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href="mailto:hello@thoughtfultokens.in">hello@thoughtfultokens.in</a><a href="tel:+910000000000">+91 00000 00000</a><a href="https://www.instagram.com/thoughtfultokenspvt.ltd/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
+export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram-footer.png" alt="" width={78} height={64}/><Image className="brand-wordmark" src="/images/logo-wordmark-footer.png" alt="" width={177} height={27}/></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>{contactDetails.phones.map(p=><a key={p.href} href={p.href}>{p.label}</a>)}<a className="footer-address" href={contactDetails.mapHref} target="_blank" rel="noreferrer">{contactDetails.address.map(l=><span key={l}>{l}</span>)}</a><a href={contactDetails.instagram.href} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
 export function Photo({
  src,
  alt,
