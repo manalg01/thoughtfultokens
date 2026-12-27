@@ -1,5 +1,4 @@
 import { ArrowUpRight, Gift, HeartHandshake, Instagram, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
-import { Eyebrow } from '@/components/site'
 import { contactDetails } from '@/lib/data'
 
 // Long addresses may wrap only just before an "@" or a ".", never mid-word ("…pvt" / "@gmail" / ".com").
@@ -12,7 +11,6 @@ export default function Contact() {
  return (
   <section className="contact-page">
    <div className="contact-page__intro">
-    <Eyebrow>CONTACT</Eyebrow>
     <h1>We are here to assist you with your order enquiries.</h1>
     <ul className="contact-moods">
      <li><Gift aria-hidden="true" /><span>Big<br />plans</span></li>
