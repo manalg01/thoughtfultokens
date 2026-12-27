@@ -6,7 +6,7 @@
 
 ## Overview
 
-The site introduces Thoughtful Tokens and its gifting services through a visual homepage, dedicated content pages, and a contact page. The experience is designed to feel warm, considered, and easy to browse on desktop and mobile.
+The site introduces Thoughtful Tokens and its gifting services through a visual homepage, dedicated content pages, and a contact form. The experience is designed to feel warm, considered, and easy to browse on desktop and mobile.
 
 ## Gifting categories
 
@@ -87,14 +87,15 @@ Open the link in your browser to explore the website and discover our gifting ca
 - `/collections/[slug]` — Collection detail
 - `/occasions` — Occasion gifting
 - `/about` — Brand story
-- `/contact` — Phone numbers, email, address and Instagram
+- `/contact` — Gifting enquiry form
 
 ## Updating content and assets
 
 - Edit `lib/data.ts` to update category and collection content, navigation, image URLs, and the clearly marked client-logo placeholders.
 - Replace the remote Unsplash image URLs in `lib/data.ts` with approved Thoughtful Tokens photography when it is available. `next.config.js` currently allows optimized images from `images.unsplash.com`.
 - The cropped brand mark is in `public/images/thoughtful-tokens-mark.jpg`.
-- Phone numbers, email, address and Instagram are set once in `contactDetails` in `lib/data.ts` and used by the contact page and footer.
+- Review the email and phone displayed in `components/site.tsx` before publishing contact details.
+- The contact form currently validates in the browser only. Its handler is in `app/contact/page.tsx`; connect it to an email or enquiry service before relying on it to deliver submissions.
 - Client logo and testimonial areas use placeholders. Replace them only with confirmed assets and approved customer statements.
 
 ## Deployment
@@ -108,6 +109,7 @@ If automatic deployments are enabled for the connected Git repository, pushing t
 - Add a portfolio of completed gifting projects.
 - Replace placeholder imagery with approved brand photography.
 - Add verified client logos and testimonials when available.
+- Connect the enquiry form to a production email or CRM workflow.
 - Continue refining accessibility, performance, and mobile layouts.
 
 ---

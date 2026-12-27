@@ -530,6 +530,3 @@ main :is(h1,h2,h3,.story-lead,.story-closing,.why-closing,.founder-lead,.founder
 .contact-lines li{font-size:15px}
 .contact-instagram{margin-top:32px}
 }
-
-/* Contact page without the enquiry form: one column of contact details. */
-.contact-hero.contact-hero--solo{grid-template-columns:minmax(0,760px);justify-content:start}
