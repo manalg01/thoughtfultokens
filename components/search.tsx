@@ -101,7 +101,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
    {typed && products && !results.length && <div className="search-panel__empty">
     <p>Nothing matches “{typed}” yet.</p>
     <span>Try another word, or tell us what you have in mind — we make custom gifts too.</span>
-    <Link href="/contact" onClick={onClose}>Start a conversation <ArrowUpRight size={15} /></Link>
+    <Link href="/start-a-conversation" onClick={onClose}>Start a conversation <ArrowUpRight size={15} /></Link>
    </div>}
 
    {results.length > 0 && <ul className="search-results">{results.map(p => <li key={p.src}>

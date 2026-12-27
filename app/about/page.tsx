@@ -69,7 +69,7 @@ export default function About() {
      with <em>a thought.</em>
     </h2>
 
-    <Link className="button-dark" href="/contact">
+    <Link className="button-dark" href="/start-a-conversation">
      Start a conversation <ArrowRight size={16} />
     </Link>
    </section>

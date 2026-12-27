@@ -29,7 +29,7 @@ export default function Clients() {
    <section className="closing compact">
     <Eyebrow>YOUR BRAND, NEXT</Eyebrow>
     <h2>Let’s create something<br /><em>worth remembering.</em></h2>
-    <Link className="button-dark" href="/contact">Start a conversation <ArrowRight size={16} /></Link>
+    <Link className="button-dark" href="/start-a-conversation">Start a conversation <ArrowRight size={16} /></Link>
    </section>
   </>
  )
