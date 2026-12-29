@@ -117,9 +117,23 @@ export const otherClients: string[] = [
  'Krishna Kunj Welfare Association',
 ]
 
-// Testimonials shown on /testimonials. Add real quotes only, with the person's permission.
-// Example: { quote: 'The hampers were beautiful…', name: 'Priya Sharma', role: 'HR Lead, Acme Corp' }
-export const testimonials: { quote: string; name: string; role?: string }[] = []
+// Testimonials shown on /testimonials, word for word as clients sent them (spelling and emojis included).
+// style: 'story' = Instagram story, 'chat' = WhatsApp message, 'comment' = Instagram comment, 'note' = short note with a name.
+export type Testimonial = { quote: string; name?: string; source?: string; style: 'story' | 'chat' | 'comment' | 'note' }
+export const testimonials: Testimonial[] = [
+ { style: 'chat', source: 'WhatsApp', quote: 'Absolutely in love with these personalized tumblers! 🥹✨\n\nThey turned out even more beautiful than I imagined — neat, classy, affordable, and made on such short notice. Thank you, @Sneha, for adding such a special personal touch to my daughter’s birthday.' },
+ { style: 'note', name: 'Pragya', quote: 'It was superb' },
+ { style: 'story', source: 'Instagram story', quote: 'Thank you so much 🥰\n@thoughtfultokenspvt.ltd\nFor the Beautiful\nCoustomised gift 🥰\nLoving it❤️' },
+ { style: 'comment', source: 'Instagram comment', quote: 'Must appreciate the beautiful momento crafted by @thoughtfultokenspvt.ltd' },
+ { style: 'story', source: 'Instagram story', quote: 'Such natural candid while flaunting beautiful mementos by none other than @thoughtfultokenspvt.ltd .\n@ca.snehaparwal you are so creative ❤️' },
+ { style: 'chat', source: 'WhatsApp', quote: 'Thank you @Sneha for making personalised notepads for teachers day within two day span !!\nSo Cooperative and helpful\nLoved her work ❤️.\nMust Try for Gifting' },
+ { style: 'note', name: 'Nikita', quote: 'Kids loved the return favours' },
+ { style: 'chat', source: 'WhatsApp', quote: 'Received beautiful personalised gift 🎁... it’s awesome 🤩\nThank you' },
+ { style: 'comment', source: 'Instagram comment', quote: 'The mementos were admired by all. Keep the great work doing @ca.snehaparwal' },
+ { style: 'chat', source: 'WhatsApp', quote: 'Thankyou so much @Sneha for always providing me with such amazing scanners... always delivering the bestest possible 😍' },
+ { style: 'story', source: 'Instagram story', quote: 'Such a  beautiful and thoughtful love of token all thanks to🫶\n@thoughtfultokenspvt.ltd' },
+ { style: 'chat', source: 'WhatsApp', quote: 'Received it today.  Very nice, thank you' },
+]
 
 
 

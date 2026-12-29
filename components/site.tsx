@@ -324,6 +324,8 @@ export function ClientWall(){
  </motion.li>)}</ul>
 }
 
+// Clients' words, kept exactly as sent. @mentions are picked out in colour.
+function withMentions(text:string){return text.split(/(@[A-Za-z0-9_.]*[A-Za-z0-9_])/).map((part,i)=>i%2?<span key={i} className="tw-mention">{part}</span>:part)}
 export function TestimonialList(){
  const reduceMotion=useReducedMotion()
  if(!testimonials.length)return <Reveal className="testimonial-empty">
@@ -331,9 +333,9 @@ export function TestimonialList(){
   <Eyebrow>YOUR STORY COULD BE HERE</Eyebrow>
   <p className="testimonial-empty__text">We’re gathering notes from the people we’ve had the pleasure of gifting with. Kind words from our clients will live here soon.</p>
  </Reveal>
- return <div className="testimonial-grid">{testimonials.map((t,i)=><motion.figure key={t.name+i} className="testimonial-card" initial={reduceMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.8,delay:(i%2)*.12,ease:[.22,1,.36,1]}}>
-  <blockquote>{t.quote}</blockquote>
-  <figcaption><strong>{t.name}</strong>{t.role}</figcaption>
+ return <div className="tw">{testimonials.map((t,i)=><motion.figure key={i} className={`tw-card tw-card--${t.style}`} style={{'--tilt':`${[-.8,.6,-.4,.9,-.6,.4][i%6]}deg`} as React.CSSProperties} initial={reduceMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.8,delay:(i%3)*.1,ease:[.22,1,.36,1]}}>
+  <blockquote>{withMentions(t.quote)}</blockquote>
+  <figcaption>{t.name&&<strong>{t.name}</strong>}{t.source&&<span>{t.source}</span>}</figcaption>
  </motion.figure>)}</div>
 }
 

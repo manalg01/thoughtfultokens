@@ -20,7 +20,7 @@ export default function Testimonials() {
 
    <section className="closing compact">
     <Eyebrow>GIFTED WITH US?</Eyebrow>
-    <h2>We’d love to hear<br /><em>your story.</em></h2>
+    <h2>We’d love to hear<br /><em>from you.</em></h2>
     <Link className="button-dark" href="/testimonials/share">Share your experience <ArrowRight size={16} /></Link>
    </section>
   </>
