@@ -346,9 +346,14 @@ function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|n
  const reduceMotion=useReducedMotion()
  const count=items.length
  const isOpen=index!==null
+ // "Enquire for Price" opens a small window over the photo asking for quantity and a contact number.
+ const [enquiring,setEnquiring]=useState(false)
+ const enquiringRef=useRef(false)
+ enquiringRef.current=enquiring
+ useEffect(()=>{setEnquiring(false)},[index])
  useEffect(()=>{
   if(!isOpen)return
-  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setIndex(null);else if(e.key==='ArrowRight')setIndex(i=>i===null?i:(i+1)%count);else if(e.key==='ArrowLeft')setIndex(i=>i===null?i:(i-1+count)%count)}
+  const onKey=(e:KeyboardEvent)=>{if(enquiringRef.current){if(e.key==='Escape')setEnquiring(false);return}if(e.key==='Escape')setIndex(null);else if(e.key==='ArrowRight')setIndex(i=>i===null?i:(i+1)%count);else if(e.key==='ArrowLeft')setIndex(i=>i===null?i:(i-1+count)%count)}
   document.addEventListener('keydown',onKey)
   const unlock=lockScroll()
   return()=>{document.removeEventListener('keydown',onKey);unlock()}
@@ -366,6 +371,7 @@ function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|n
      <Image src={items[index].src} alt={items[index].alt} fill sizes="(max-width: 700px) 94vw, 70vw" style={{objectFit:'contain'}}/>
     </motion.div></AnimatePresence>
     <p className="lightbox__caption" onClick={stop}>{items[index].title}<span>{index+1} / {count}</span></p>
+    <button type="button" className="enquire-price" onClick={e=>{stop(e);setEnquiring(true)}}>Enquire for Price</button>
    </div>
    {count>1&&<ul className="lightbox__grid" aria-label="All photos" onClick={stop}>{items.map((item,i)=><li key={item.src}>
     <button type="button" ref={el=>{thumbRefs.current[i]=el}} className={i===index?'is-active':undefined} aria-label={`View ${item.title}`} aria-current={i===index||undefined} onClick={()=>setIndex(i)}>
@@ -373,7 +379,31 @@ function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|n
     </button>
    </li>)}</ul>}
   </div>
+  <AnimatePresence>{enquiring&&<PriceEnquiry key={items[index].src} item={items[index]} onClose={()=>setEnquiring(false)}/>}</AnimatePresence>
  </motion.div>}</AnimatePresence>
+}
+
+function PriceEnquiry({item,onClose}:{item:LinePhoto,onClose:()=>void}){
+ const [sent,setSent]=useState(false)
+ const titleId=useId()
+ const firstField=useRef<HTMLInputElement>(null)
+ useEffect(()=>{firstField.current?.focus()},[])
+ function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);if(!f.get('qty')||!f.get('phone'))return;setSent(true)}
+ return <motion.div className="price-enquiry" role="dialog" aria-modal="true" aria-labelledby={titleId} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.2}} onClick={e=>{e.stopPropagation();onClose()}}>
+  <motion.div className="price-enquiry__card" onClick={e=>e.stopPropagation()} initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:16}} transition={{duration:.25,ease:[.4,0,.2,1]}}>
+   <button type="button" className="price-enquiry__close" aria-label="Close" onClick={onClose}><X size={18}/></button>
+   <p className="price-enquiry__eyebrow" id={titleId}>Enquire for Price</p>
+   <div className="price-enquiry__item">
+    <span className="price-enquiry__thumb"><Image src={item.src} alt="" fill sizes="64px" style={{objectFit:'cover'}}/></span>
+    <p>{item.title}</p>
+   </div>
+   {sent?<p className="price-enquiry__done">Thank you! We’ll get back to you with the price shortly.</p>:<form onSubmit={submit}>
+    <label>Qty *<input ref={firstField} name="qty" type="number" inputMode="numeric" min={1} required placeholder="e.g. 50"/></label>
+    <label>Contact Number *<input name="phone" type="tel" autoComplete="tel" required placeholder="+91"/></label>
+    <button type="submit" className="enquire-price">Send Enquiry</button>
+   </form>}
+  </motion.div>
+ </motion.div>
 }
 
 const mod=(a:number,b:number)=>((a%b)+b)%b
