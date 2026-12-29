@@ -333,10 +333,20 @@ export function TestimonialList(){
   <Eyebrow>YOUR STORY COULD BE HERE</Eyebrow>
   <p className="testimonial-empty__text">We’re gathering notes from the people we’ve had the pleasure of gifting with. Kind words from our clients will live here soon.</p>
  </Reveal>
- return <div className="tw">{testimonials.map((t,i)=><motion.figure key={i} className={`tw-card tw-card--${t.style}`} style={{'--tilt':`${[-.8,.6,-.4,.9,-.6,.4][i%6]}deg`} as React.CSSProperties} initial={reduceMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.8,delay:(i%3)*.1,ease:[.22,1,.36,1]}}>
-  <blockquote>{withMentions(t.quote)}</blockquote>
-  <figcaption>{t.name&&<strong>{t.name}</strong>}{t.source&&<span>{t.source}</span>}</figcaption>
- </motion.figure>)}</div>
+ let note=0
+ return <div className="tw">{testimonials.map((t,i)=>{const tone=t.style==='note'?` tw-card--tone${note++%3}`:''
+  return <motion.figure key={i} className={`tw-card tw-card--${t.style}${tone}`} style={{'--tilt':`${[-.8,.6,-.4,.9,-.6,.4][i%6]}deg`} as React.CSSProperties} initial={reduceMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.8,delay:(i%3)*.1,ease:[.22,1,.36,1]}}>
+   <blockquote>{withMentions(t.quote)}</blockquote>
+   <figcaption>{t.name&&<strong>{t.name}</strong>}{t.source&&<span>{t.source}</span>}</figcaption>
+  </motion.figure>})}</div>
+}
+
+// A slow-moving strip of the short notes, in clients' own words.
+export function TestimonialRibbon(){
+ const items=testimonials.filter(t=>t.ribbon)
+ if(!items.length)return null
+ const row=(hidden:boolean)=><ul className="tw-ribbon__row" aria-hidden={hidden||undefined}>{items.map((t,i)=><li key={i}><span className="tw-ribbon__quote">{t.quote.replace(/\s*\n+\s*/g,' · ')}</span>{t.name&&<span className="tw-ribbon__name">{t.name}</span>}<span className="tw-ribbon__star" aria-hidden="true">✦</span></li>)}</ul>
+ return <div className="tw-ribbon" aria-label="Short notes from clients"><div className="tw-ribbon__track">{row(false)}{row(true)}</div></div>
 }
 
 // Category gallery: polaroid cards pinned to a sagging line that drifts on its own.

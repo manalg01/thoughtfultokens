@@ -599,3 +599,25 @@ main :is(h1,h2,h3,.story-lead,.story-closing,.why-closing,.founder-lead,.founder
 .tw-card--note figcaption strong::before{content:'— '}
 @media(max-width:700px){.tw{columns:1}.tw-card{rotate:0deg}}
 @media(prefers-reduced-motion:reduce){.tw-card{rotate:0deg;transition:none}}
+/* Letters: ruled notepaper with a strip of tape and a signed name. */
+.tw-card--letter{position:relative;background-color:#fbf9f3;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(130,153,168,.2) 31px,rgba(130,153,168,.2) 32px);background-position:0 18px;box-shadow:0 12px 30px rgba(32,34,31,.08);padding-top:clamp(34px,3vw,42px)}
+.tw-card--letter blockquote{font:400 clamp(16px,1.3vw,17.5px)/32px var(--serif)}
+.tw-card--letter figcaption{margin-top:16px;align-items:flex-end}
+.tw-card--letter figcaption strong{font-size:28px}
+.tw-card--letter figcaption strong::before{content:'— ';color:#899eaa}
+.tw-card--letter::before,.tw-card--note::before{content:'';position:absolute;top:-11px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-3deg;background:repeating-linear-gradient(45deg,rgba(214,196,160,.78) 0 6px,rgba(226,211,180,.78) 6px 12px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tw-card--note{position:relative}
+.tw-card--note.tw-card--tone1{background:#7d8a72}
+.tw-card--note.tw-card--tone2{background:#a07e68}
+/* Moving ribbon of short notes between the heading and the wall. */
+.tw-ribbon{overflow:hidden;background:#20221f;color:#f4f1ea;padding:22px 0}
+.tw-ribbon__track{display:flex;width:max-content;animation:tw-ribbon 48s linear infinite}
+.tw-ribbon:hover .tw-ribbon__track{animation-play-state:paused}
+.tw-ribbon__row{display:flex;flex:none;margin:0;padding:0;list-style:none}
+.tw-ribbon__row li{display:flex;align-items:baseline;gap:14px;padding-right:34px;white-space:nowrap}
+.tw-ribbon__quote{font:italic 400 clamp(19px,1.8vw,26px) var(--serif)}
+.tw-ribbon__name{font:500 10px var(--font-sans),sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b9cbd6}
+.tw-ribbon__star{padding-left:20px;color:#b8874a;font-size:14px}
+@keyframes tw-ribbon{to{transform:translateX(-50%)}}
+@media(max-width:700px){.tw-ribbon{padding:16px 0}.tw-ribbon__track{animation-duration:36s}}
+@media(prefers-reduced-motion:reduce){.tw-ribbon__track{animation:none}.tw-ribbon{overflow-x:auto}}

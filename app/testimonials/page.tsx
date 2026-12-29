@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Eyebrow, TestimonialList } from '@/components/site'
+import { Eyebrow, TestimonialList, TestimonialRibbon } from '@/components/site'
 
 export const metadata: Metadata = { title: 'Testimonials — Thoughtful Tokens™' }
 
@@ -13,6 +13,8 @@ export default function Testimonials() {
     <h1>Thoughts from<br /><em>the Heart</em></h1>
     <p>Stories and smiles shared by the people we’ve had the pleasure of gifting</p>
    </section>
+
+   <TestimonialRibbon />
 
    <section className="testimonials-section section-pad">
     <TestimonialList />
