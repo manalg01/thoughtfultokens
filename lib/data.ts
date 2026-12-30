@@ -118,27 +118,26 @@ export const otherClients: string[] = [
 ]
 
 // Testimonials shown on /testimonials, word for word as clients sent them (spelling and emojis included).
-// style: 'story' = Instagram story, 'chat' = WhatsApp message, 'comment' = Instagram comment,
-// 'note' = short note with a name, 'letter' = longer message with a name. ribbon: also shown in the moving strip of short quotes.
-export type Testimonial = { quote: string; name?: string; source?: string; style: 'story' | 'chat' | 'comment' | 'note' | 'letter'; ribbon?: boolean }
+// name: who wrote it, if known; source: where it was shared (shown when there is no name); featured: shown large above the rest.
+export type Testimonial = { quote: string; name?: string; source?: string; featured?: boolean }
 export const testimonials: Testimonial[] = [
- { style: 'chat', source: 'WhatsApp', quote: 'Absolutely in love with these personalized tumblers! 🥹✨\n\nThey turned out even more beautiful than I imagined — neat, classy, affordable, and made on such short notice. Thank you, @Sneha, for adding such a special personal touch to my daughter’s birthday.' },
- { style: 'note', name: 'Pragya', quote: 'It was superb', ribbon: true },
- { style: 'letter', name: 'Shivani', quote: 'Thank you so much ! Sneha, for the lovely customised standees and logo-printed tissues. Everything turned out beautifully! Really appreciate the quality, finishing and attention to detail. It was a pleasure getting these customised through you.' },
- { style: 'story', source: 'Instagram story', quote: 'Thank you so much 🥰\n@thoughtfultokenspvt.ltd\nFor the Beautiful\nCoustomised gift 🥰\nLoving it❤️' },
- { style: 'comment', source: 'Instagram comment', quote: 'Must appreciate the beautiful momento crafted by @thoughtfultokenspvt.ltd' },
- { style: 'chat', source: 'WhatsApp', quote: 'Received beautiful personalised gift 🎁... it’s awesome 🤩\nThank you', ribbon: true },
- { style: 'letter', name: 'Arpita', quote: 'I absolutely loved the personalised paper napkins created for my birthday! ✨ I shared my own design, and @Sneha executed it beautifully and exactly the way I had envisioned. The quality and finish were lovely, and they added such a chic, personalised touch to the celebrations♥️\n\nThank you, @sneha, for bringing my design to life so beautifully! 🥂' },
- { style: 'story', source: 'Instagram story', quote: 'Such natural candid while flaunting beautiful mementos by none other than @thoughtfultokenspvt.ltd .\n@ca.snehaparwal you are so creative ❤️' },
- { style: 'note', name: 'Nikita', quote: 'Kids loved the return favours', ribbon: true },
- { style: 'chat', source: 'WhatsApp', quote: 'Thank you @Sneha for making personalised notepads for teachers day within two day span !!\nSo Cooperative and helpful\nLoved her work ❤️.\nMust Try for Gifting' },
- { style: 'letter', name: 'Megha', quote: 'Review Alert ‼️\n\nThank you @Sneha for the beautiful vision board for my daughter’s bday.\nEveryone loved the personalised touch added by you.\n\nLove 💕 your designs and promptness always.' },
- { style: 'comment', source: 'Instagram comment', quote: 'The mementos were admired by all. Keep the great work doing @ca.snehaparwal' },
- { style: 'letter', name: 'Chetna', quote: 'Thank you, Sneha, for the amazing quality and such a beautiful customized gift. I truly loved it!\n\nI would highly recommend everyone to give this thoughtful token of love a try. Thank you so much! ❤️' },
- { style: 'story', source: 'Instagram story', quote: 'Such a  beautiful and thoughtful love of token all thanks to🫶\n@thoughtfultokenspvt.ltd' },
- { style: 'chat', source: 'WhatsApp', quote: 'Thankyou so much @Sneha for always providing me with such amazing scanners... always delivering the bestest possible 😍' },
- { style: 'note', name: 'Nidhi', quote: 'Thanks received\nNice Printed', ribbon: true },
- { style: 'chat', source: 'WhatsApp', quote: 'Received it today.  Very nice, thank you', ribbon: true },
+ { source: 'WhatsApp', quote: 'Absolutely in love with these personalized tumblers! 🥹✨\n\nThey turned out even more beautiful than I imagined — neat, classy, affordable, and made on such short notice. Thank you, @Sneha, for adding such a special personal touch to my daughter’s birthday.' },
+ { name: 'Pragya', quote: 'It was superb' },
+ { name: 'Shivani', quote: 'Thank you so much ! Sneha, for the lovely customised standees and logo-printed tissues. Everything turned out beautifully! Really appreciate the quality, finishing and attention to detail. It was a pleasure getting these customised through you.' },
+ { source: 'Instagram story', quote: 'Thank you so much 🥰\n@thoughtfultokenspvt.ltd\nFor the Beautiful\nCoustomised gift 🥰\nLoving it❤️' },
+ { source: 'Instagram comment', quote: 'Must appreciate the beautiful momento crafted by @thoughtfultokenspvt.ltd' },
+ { source: 'WhatsApp', quote: 'Received beautiful personalised gift 🎁... it’s awesome 🤩\nThank you' },
+ { name: 'Arpita', quote: 'I absolutely loved the personalised paper napkins created for my birthday! ✨ I shared my own design, and @Sneha executed it beautifully and exactly the way I had envisioned. The quality and finish were lovely, and they added such a chic, personalised touch to the celebrations♥️\n\nThank you, @sneha, for bringing my design to life so beautifully! 🥂' },
+ { source: 'Instagram story', quote: 'Such natural candid while flaunting beautiful mementos by none other than @thoughtfultokenspvt.ltd .\n@ca.snehaparwal you are so creative ❤️' },
+ { name: 'Nikita', quote: 'Kids loved the return favours' },
+ { source: 'WhatsApp', quote: 'Thank you @Sneha for making personalised notepads for teachers day within two day span !!\nSo Cooperative and helpful\nLoved her work ❤️.\nMust Try for Gifting' },
+ { name: 'Megha', quote: 'Review Alert ‼️\n\nThank you @Sneha for the beautiful vision board for my daughter’s bday.\nEveryone loved the personalised touch added by you.\n\nLove 💕 your designs and promptness always.' },
+ { source: 'Instagram comment', quote: 'The mementos were admired by all. Keep the great work doing @ca.snehaparwal' },
+ { featured: true, name: 'Chetna', quote: 'Thank you, Sneha, for the amazing quality and such a beautiful customized gift. I truly loved it!\n\nI would highly recommend everyone to give this thoughtful token of love a try. Thank you so much! ❤️' },
+ { source: 'Instagram story', quote: 'Such a  beautiful and thoughtful love of token all thanks to🫶\n@thoughtfultokenspvt.ltd' },
+ { source: 'WhatsApp', quote: 'Thankyou so much @Sneha for always providing me with such amazing scanners... always delivering the bestest possible 😍' },
+ { name: 'Nidhi', quote: 'Thanks received\nNice Printed' },
+ { source: 'WhatsApp', quote: 'Received it today.  Very nice, thank you' },
 ]
 
 
