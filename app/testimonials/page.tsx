@@ -11,7 +11,7 @@ export default function Testimonials() {
    <section className="inner-hero">
     <Eyebrow>TESTIMONIALS</Eyebrow>
     <h1>Thoughts from<br /><em>the Heart</em></h1>
-    <p>Stories and smiles shared by the people we’ve had the pleasure of gifting</p>
+    <p>Stories and smiles shared by the people we’ve had the pleasure of gifting.</p>
    </section>
 
    <section className="testimonials-section section-pad">
