@@ -333,18 +333,11 @@ export function TestimonialList(){
   <Eyebrow>YOUR STORY COULD BE HERE</Eyebrow>
   <p className="testimonial-empty__text">We’re gathering notes from the people we’ve had the pleasure of gifting with. Kind words from our clients will live here soon.</p>
  </Reveal>
- const featured=testimonials.find(t=>t.featured)
- const rest=testimonials.filter(t=>t!==featured)
  const fade=(i:number)=>reduceMotion?{}:{initial:{opacity:0,y:24},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.2},transition:{duration:.8,delay:(i%3)*.08,ease:[.22,1,.36,1]}}
  return <>
-  {featured&&<motion.figure className="tw-feature" {...fade(0)}>
-   <span className="tw-feature__mark" aria-hidden="true">“</span>
-   <blockquote>{withMentions(featured.quote)}</blockquote>
-   <figcaption>{featured.name??featured.source}</figcaption>
-  </motion.figure>}
-  <div className="tw">{rest.map((t,i)=><motion.figure key={i} className={`tw-card${t.quote.length<48?' tw-card--short':''}`} {...fade(i)}>
+  <div className="tw">{testimonials.map((t,i)=><motion.figure key={i} className={`tw-card${t.quote.length<48?' tw-card--short':''}`} {...fade(i)}>
    <blockquote>{withMentions(t.quote)}</blockquote>
-   <figcaption>{t.name?<strong>{t.name}</strong>:<span>{t.source}</span>}</figcaption>
+   {t.name&&<figcaption><strong>{t.name}</strong></figcaption>}
   </motion.figure>)}</div>
  </>
 }
