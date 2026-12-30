@@ -2,10 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Eyebrow, TestimonialList } from '@/components/site'
+import { getFeedback } from '@/lib/feedback'
 
 export const metadata: Metadata = { title: 'Testimonials — Thoughtful Tokens™' }
 
-export default function Testimonials() {
+// Built on every visit, so feedback posted on the share page shows straight away.
+export const dynamic = 'force-dynamic'
+
+export default async function Testimonials() {
+ const fresh = await getFeedback()
  return (
   <>
    <section className="inner-hero">
@@ -15,7 +20,7 @@ export default function Testimonials() {
    </section>
 
    <section className="testimonials-section section-pad">
-    <TestimonialList />
+    <TestimonialList fresh={fresh} />
    </section>
 
    <section className="closing compact">

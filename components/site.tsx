@@ -5,7 +5,7 @@ import { Suspense, useCallback, useEffect, useId, useRef, useState } from 'react
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Image as ImageIcon, Menu, X } from 'lucide-react'
-import { nav, images, visualJournalItems, clients, testimonials, contactDetails, type NavItem } from '@/lib/data'
+import { nav, images, visualJournalItems, clients, testimonials, contactDetails, type NavItem, type Testimonial } from '@/lib/data'
 import { SiteSearch } from '@/components/search'
 import { lockScroll } from '@/lib/scroll-lock'
 
@@ -326,16 +326,18 @@ export function ClientWall(){
 
 // Clients' words, kept exactly as sent. @mentions are picked out in colour.
 function withMentions(text:string){return text.split(/(@[A-Za-z0-9_.]*[A-Za-z0-9_])/).map((part,i)=>i%2?<span key={i} className="tw-mention">{part}</span>:part)}
-export function TestimonialList(){
+// `fresh`: feedback visitors have posted through the share page, newest first, shown above the rest.
+export function TestimonialList({fresh=[]}:{fresh?:Testimonial[]}){
  const reduceMotion=useReducedMotion()
- if(!testimonials.length)return <Reveal className="testimonial-empty">
+ const all=[...fresh,...testimonials]
+ if(!all.length)return <Reveal className="testimonial-empty">
   <span className="testimonial-empty__mark" aria-hidden="true">“</span>
   <Eyebrow>YOUR STORY COULD BE HERE</Eyebrow>
   <p className="testimonial-empty__text">We’re gathering notes from the people we’ve had the pleasure of gifting with. Kind words from our clients will live here soon.</p>
  </Reveal>
  const fade=(i:number)=>reduceMotion?{}:{initial:{opacity:0,y:24},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.2},transition:{duration:.8,delay:(i%3)*.08,ease:[.22,1,.36,1]}}
  return <>
-  <div className="tw">{testimonials.map((t,i)=><motion.figure key={i} className={`tw-card${t.quote.length<48?' tw-card--short':''}`} {...fade(i)}>
+  <div className="tw">{all.map((t,i)=><motion.figure key={i} className={`tw-card${t.quote.length<48?' tw-card--short':''}`} {...fade(i)}>
    <blockquote>{withMentions(t.quote)}</blockquote>
    {t.name&&<figcaption><strong>{t.name}</strong></figcaption>}
   </motion.figure>)}</div>

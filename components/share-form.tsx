@@ -1,52 +1,59 @@
 'use client'
 import { useState } from 'react'
-import { ArrowRight, Check, Star } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Check } from 'lucide-react'
 import { Eyebrow } from '@/components/site'
-import { images } from '@/lib/data'
 
-const RATING_WORDS = ['', 'Not quite', 'Okay', 'Good', 'Lovely', 'Unforgettable']
+const ERRORS: Record<string, string> = {
+ 'not-connected': 'Sharing isn’t switched on yet. Please try again soon.',
+ 'too-many': 'Thank you! You’ve shared a lot already. Please try again in an hour.',
+ missing: 'Please add your name and a few words.'
+}
 
-// Testimonial submission form. Like the contact form, it only validates for now: no details are sent anywhere yet.
+// A simple feedback box. What is sent here goes straight onto the Testimonials page.
 export function ShareExperienceForm() {
- const [rating, setRating] = useState(0)
- const [hover, setHover] = useState(0)
- const [sent, setSent] = useState(false)
- const shown = hover || rating
- function submit(e: React.FormEvent<HTMLFormElement>) {
+ const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
+ const [error, setError] = useState('')
+ async function submit(e: React.FormEvent<HTMLFormElement>) {
   e.preventDefault()
   const f = new FormData(e.currentTarget)
-  if (!f.get('name') || !f.get('email') || !f.get('story')) return
-  setSent(true)
+  const name = String(f.get('name') || '').trim()
+  const feedback = String(f.get('feedback') || '').trim()
+  if (!name || feedback.length < 3) { setError(ERRORS.missing); return }
+  setError('')
+  setState('sending')
+  try {
+   const res = await fetch('/api/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, feedback, website: f.get('website') || '' })
+   })
+   if (res.ok) { setState('sent'); return }
+   const data = await res.json().catch(() => ({}))
+   setError(ERRORS[data.error] || 'Something went wrong. Please try again.')
+  } catch {
+   setError('Something went wrong. Please check your connection and try again.')
+  }
+  setState('idle')
  }
+ if (state === 'sent') return (
+  <div className="feedback-done" role="status">
+   <Check size={28} strokeWidth={1.4} aria-hidden="true" />
+   <h2>Thank you!</h2>
+   <p>Your words are now on our Testimonials page.</p>
+   <Link className="button-dark" href="/testimonials">See it live <ArrowRight size={16} /></Link>
+  </div>
+ )
  return (
-  <form onSubmit={submit}>
+  <form onSubmit={submit} className="feedback-box">
    <Eyebrow>A FEW WORDS FROM YOU</Eyebrow>
    <div className="form-grid">
-    <label>Name *<input name="name" required autoComplete="name" placeholder="Your name" /></label>
-    <label>Company or organisation<input name="company" autoComplete="organization" placeholder="If relevant" /></label>
-    <label>Your role<input name="role" autoComplete="organization-title" placeholder="e.g. HR Lead" /></label>
-    <label>Email *<input name="email" type="email" required autoComplete="email" placeholder="Never shown publicly" /></label>
-    <label>What did we create for you?<select name="category" defaultValue=""><option value="" disabled>Select a category</option>{images.categories.map(c => <option key={c.slug}>{c.title}</option>)}<option>Something else</option></select></label>
-    <label>Occasion or event<input name="occasion" placeholder="e.g. Diwali, a launch" /></label>
-    <fieldset className="form-full rating" onMouseLeave={() => setHover(0)}>
-     <legend>How was the experience?</legend>
-     <div className="rating__stars">
-      {[1, 2, 3, 4, 5].map(n => (
-       <label key={n} className={n <= shown ? 'is-on' : ''} onMouseEnter={() => setHover(n)}>
-        <input type="radio" name="rating" value={n} checked={rating === n} onChange={() => setRating(n)} />
-        <Star size={24} strokeWidth={1.3} aria-hidden="true" />
-        <span className="sr-only">{n} out of 5 — {RATING_WORDS[n]}</span>
-       </label>
-      ))}
-      <span className="rating__word" aria-hidden="true">{RATING_WORDS[shown]}</span>
-     </div>
-    </fieldset>
-    <label className="form-full">Your experience *<textarea name="story" rows={5} required placeholder="What did you gift, how was it received, and what made it feel special?" /></label>
-    <label className="form-full form-check"><input type="checkbox" name="consent" /><span>You may feature my words, with my name and company, on the Thoughtful Tokens website.</span></label>
+    <label className="form-full">Your name *<input name="name" required maxLength={60} autoComplete="name" placeholder="Your name" /></label>
+    <label className="form-full">Your experience *<textarea name="feedback" rows={7} required minLength={3} maxLength={1000} placeholder="Tell us about your gift and how it made the moment feel." /></label>
+    <input className="feedback-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
    </div>
-   <button className="button-dark" type="submit">Share my experience <ArrowRight size={16} /></button>
-   <p className="form-note">* Required. Demo form only — no details are sent yet.</p>
-   {sent && <p className="success" role="status"><Check size={18} /> Thank you — your words mean a lot to us. (Demo form: connect an email service to receive these.)</p>}
+   <button className="button-dark" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sharing…' : 'Share my experience'} <ArrowRight size={16} /></button>
+   {error && <p className="form-note feedback-error" role="alert">{error}</p>}
   </form>
  )
 }

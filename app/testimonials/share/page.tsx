@@ -14,7 +14,7 @@ export default function ShareExperience() {
     <p>Every gift we make is meant for a moment. If ours made yours a little more special, we’d love to hear about it.</p>
     <div className="contact-direct">
      <span>YOUR WORDS, YOUR CHOICE</span>
-     <p className="share-hero__note">We only feature a testimonial on our website with your permission.</p>
+     <p className="share-hero__note">Your words appear on our Testimonials page as soon as you share them.</p>
      <Link href="/testimonials">← Back to testimonials</Link>
     </div>
    </div>
