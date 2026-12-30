@@ -526,7 +526,7 @@ function WashingLine({entries,direction,onOpen}:{entries:LineEntry[],direction:1
  </div>
 }
 
-const LINE_TINTS=['#ffeddb','#edcdbb','#e3b7a0','#f6ddcb','#e8c2ad','#f1d4c3']
+const LINE_TINTS=['#fffbe9','#e3caa5','#ceab93','#f2e4c9','#dbbea0','#ecd8bc']
 const LINE_PLACEHOLDERS=8
 // A search result links to "?photo=12": open that photo (counting from 1) as soon as the gallery loads.
 function OpenPhotoFromLink({count,onOpen}:{count:number,onOpen:(i:number)=>void}){
