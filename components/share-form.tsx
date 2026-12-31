@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, Check } from 'lucide-react'
 import { Eyebrow } from '@/components/site'
 
@@ -10,8 +10,9 @@ const ERRORS: Record<string, string> = {
  missing: 'Please add your name and a few words.'
 }
 
-// A simple feedback box. What is sent here goes straight onto the Testimonials page.
+// A simple feedback box on the Testimonials page. What is sent here shows on the page straight away.
 export function ShareExperienceForm() {
+ const router = useRouter()
  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
  const [error, setError] = useState('')
  async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,7 +29,7 @@ export function ShareExperienceForm() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, feedback, website: f.get('website') || '' })
    })
-   if (res.ok) { setState('sent'); return }
+   if (res.ok) { setState('sent'); router.refresh(); return }
    const data = await res.json().catch(() => ({}))
    setError(ERRORS[data.error] || 'Something went wrong. Please try again.')
   } catch {
@@ -40,8 +41,8 @@ export function ShareExperienceForm() {
   <div className="feedback-done" role="status">
    <Check size={28} strokeWidth={1.4} aria-hidden="true" />
    <h2>Thank you!</h2>
-   <p>Your words are now on our Testimonials page.</p>
-   <Link className="button-dark" href="/testimonials">See it live <ArrowRight size={16} /></Link>
+   <p>Your words are now on this page.</p>
+   <a className="button-dark" href="#wall">See it live <ArrowRight size={16} /></a>
   </div>
  )
  return (

@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { Eyebrow, TestimonialList } from '@/components/site'
+import { ShareExperienceForm } from '@/components/share-form'
 import { getFeedback } from '@/lib/feedback'
 
 export const metadata: Metadata = { title: 'Testimonials — Thoughtful Tokens™' }
 
-// Built on every visit, so feedback posted on the share page shows straight away.
+// Built on every visit, so feedback posted in the box below shows straight away.
 export const dynamic = 'force-dynamic'
 
 export default async function Testimonials() {
@@ -19,14 +18,14 @@ export default async function Testimonials() {
     <p>Stories and smiles shared by the people we’ve had the pleasure of gifting.</p>
    </section>
 
-   <section className="testimonials-section section-pad">
+   <section className="testimonials-section section-pad" id="wall">
     <TestimonialList fresh={fresh} />
    </section>
 
-   <section className="closing compact">
+   <section className="closing compact" id="share">
     <Eyebrow>GIFTED WITH US?</Eyebrow>
     <h2>We’d love to hear<br /><em>from you.</em></h2>
-    <Link className="button-dark" href="/testimonials/share">Share your experience <ArrowRight size={16} /></Link>
+    <div className="form-wrap testimonial-share"><ShareExperienceForm /></div>
    </section>
   </>
  )
