@@ -236,7 +236,7 @@ function RevealChar({char,progress,range,colors}:{char:string,progress:MotionVal
  const color=useTransform(progress,range,colors)
  return <motion.span style={{color}}>{char}</motion.span>
 }
-export function ScrollRevealText({text,className='',from='#cdcac2',to='#20221f',offset=['start 0.85','end 0.5']}:{text:string,className?:string,from?:string,to?:string,offset?:RevealOffset}){
+export function ScrollRevealText({text,className='',from='#9a7b62',to='#20221f',offset=['start 0.85','end 0.5']}:{text:string,className?:string,from?:string,to?:string,offset?:RevealOffset}){
  const ref=useRef<HTMLParagraphElement>(null)
  const reduceMotion=useReducedMotion()
  const {scrollYProgress}=useScroll({target:ref,offset})
