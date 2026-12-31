@@ -583,7 +583,7 @@ main :is(h1,h2,h3,.story-lead,.story-closing,.why-closing,.founder-lead,.founder
 .closing>.testimonial-share{display:block}
 #share>p{max-width:520px;margin-bottom:0}
 .testimonial-share{max-width:680px;margin:44px auto 0;text-align:left;background:rgba(255,255,255,.62);border:1px solid rgba(32,34,31,.07)}
-.feedback-box textarea{min-height:190px}
+.feedback-box textarea{min-height:0;resize:none;overflow:hidden}
 .feedback-box .button-dark:disabled{opacity:.6;cursor:progress}
 .feedback-trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .feedback-error{color:#a14a3b}

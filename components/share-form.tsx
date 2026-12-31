@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Check } from 'lucide-react'
 import { Eyebrow } from '@/components/site'
@@ -15,6 +15,22 @@ export function ShareExperienceForm() {
  const router = useRouter()
  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
  const [error, setError] = useState('')
+ // The experience box starts just tall enough for its hint text and grows as the person types.
+ const box = useRef<HTMLTextAreaElement>(null)
+ function fit() {
+  const t = box.current
+  if (!t) return
+  const typed = t.value
+  if (!typed) t.value = t.placeholder
+  t.style.height = 'auto'
+  t.style.height = `${t.scrollHeight}px`
+  t.value = typed
+ }
+ useEffect(() => {
+  fit()
+  window.addEventListener('resize', fit)
+  return () => window.removeEventListener('resize', fit)
+ }, [state])
  async function submit(e: React.FormEvent<HTMLFormElement>) {
   e.preventDefault()
   const f = new FormData(e.currentTarget)
@@ -50,7 +66,7 @@ export function ShareExperienceForm() {
    <Eyebrow>A FEW WORDS FROM YOU</Eyebrow>
    <div className="form-grid">
     <label className="form-full">Your name *<input name="name" required maxLength={60} autoComplete="name" placeholder="Your name" /></label>
-    <label className="form-full">Your experience *<textarea name="feedback" rows={7} required minLength={3} maxLength={1000} placeholder="Tell us about your gift and how it made the moment feel." /></label>
+    <label className="form-full">Your experience *<textarea ref={box} name="feedback" rows={1} onInput={fit} required minLength={3} maxLength={1000} placeholder="Tell us about your gift and how it made the moment feel." /></label>
     <input className="feedback-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
    </div>
    <button className="button-dark" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sharing…' : 'Share my experience'} <ArrowRight size={16} /></button>
