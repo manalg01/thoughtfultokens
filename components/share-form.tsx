@@ -41,7 +41,7 @@ export function ShareExperienceForm() {
    const res = await fetch('/api/feedback', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, feedback, website: f.get('website') || '' })
+    body: JSON.stringify({ name, location: String(f.get('location') || '').trim(), feedback, website: f.get('website') || '' })
    })
    if (res.ok) { setState('sent'); return }
    const data = await res.json().catch(() => ({}))
@@ -63,7 +63,8 @@ export function ShareExperienceForm() {
    <Eyebrow>A FEW WORDS FROM YOU</Eyebrow>
    <div className="form-grid">
     <label className="form-full">Your name *<input name="name" required maxLength={60} autoComplete="name" placeholder="Your name" /></label>
-    <label className="form-full">Your experience *<textarea ref={box} name="feedback" rows={1} onInput={fit} required minLength={3} maxLength={1000} placeholder="Tell us about your gift and how it made the moment feel." /></label>
+    <label className="form-full">Your location<input name="location" maxLength={40} autoComplete="address-level2" placeholder="e.g. Jaipur" /></label>
+    <label className="form-full">Your experience *<textarea ref={box} name="feedback" rows={1} onInput={fit} required minLength={3} maxLength={1000} placeholder="Tell us what you unwrapped and the feeling that hit first." /></label>
     <input className="feedback-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
    </div>
    <button className="button-dark" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sharing…' : 'Share my experience'} <ArrowRight size={16} /></button>

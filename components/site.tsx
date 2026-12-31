@@ -395,7 +395,7 @@ function PriceEnquiry({item,onClose}:{item:LinePhoto,onClose:()=>void}){
  const titleId=useId()
  const firstField=useRef<HTMLInputElement>(null)
  useEffect(()=>{firstField.current?.focus()},[])
- function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);if(!f.get('qty')||!f.get('phone'))return;setSent(true)}
+ function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);if(!String(f.get('name')||'').trim()||!f.get('qty')||!f.get('phone'))return;setSent(true)}
  return <motion.div className="price-enquiry" role="dialog" aria-modal="true" aria-labelledby={titleId} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.2}} onClick={e=>{e.stopPropagation();onClose()}}>
   <motion.div className="price-enquiry__card" onClick={e=>e.stopPropagation()} initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:16}} transition={{duration:.25,ease:[.4,0,.2,1]}}>
    <button type="button" className="price-enquiry__close" aria-label="Close" onClick={onClose}><X size={18}/></button>
@@ -405,7 +405,8 @@ function PriceEnquiry({item,onClose}:{item:LinePhoto,onClose:()=>void}){
     <p>{item.title}</p>
    </div>
    {sent?<p className="price-enquiry__done">Thank you! We’ll get back to you with the price shortly.</p>:<form onSubmit={submit}>
-    <label>Qty *<input ref={firstField} name="qty" type="number" inputMode="numeric" min={1} required placeholder="e.g. 50"/></label>
+    <label>Name *<input ref={firstField} name="name" autoComplete="name" required placeholder="Your name"/></label>
+    <label>Qty *<input name="qty" type="number" inputMode="numeric" min={1} required placeholder="e.g. 50"/></label>
     <label>Contact Number *<input name="phone" type="tel" autoComplete="tel" required placeholder="+91"/></label>
     <button type="submit" className="enquire-price">Send Enquiry</button>
    </form>}

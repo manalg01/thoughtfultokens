@@ -22,7 +22,10 @@ export async function POST(req: Request) {
  try { body = await req.json() } catch { return NextResponse.json({ error: 'bad-request' }, { status: 400 }) }
  // Hidden field that people never see; bots tend to fill it.
  if (body.website) return NextResponse.json({ ok: true })
- const name = clean(body.name, 60).replace(/\s+/g, ' ')
+ const person = clean(body.name, 60).replace(/\s+/g, ' ')
+ const location = clean(body.location, 40).replace(/\s+/g, ' ')
+ // Shown on the card as "Name, City", like the existing testimonials.
+ const name = person && location ? `${person}, ${location}` : person
  const quote = clean(body.feedback, 1000)
  if (!name || quote.length < 3) return NextResponse.json({ error: 'missing' }, { status: 400 })
  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'

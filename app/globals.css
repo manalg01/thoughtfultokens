@@ -593,3 +593,6 @@ main :is(h1,h2,h3,.story-lead,.story-closing,.why-closing,.founder-lead,.founder
 .feedback-done .button-dark{margin-top:14px}
 /* Accent on the latte bands: a deeper coffee brown so the italic words stay readable. */
 :is(.what,.founder,.clients-section,.about-values,.closing,.process,.detail-bottom,.proof,.company-showcase,.corporate-feature,.testimonials-section) :is(h1,h2,h3) em{color:#86583a}
+/* Testimonials page: keep the share band close to the last cards. */
+.testimonials-section.section-pad{padding-bottom:clamp(12px,1.6vw,24px)}
+#share.closing{padding-top:clamp(36px,4.4vw,60px)}
