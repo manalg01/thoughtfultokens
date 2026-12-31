@@ -53,7 +53,7 @@ function MobileNavGroup({item,onNavigate}:{item:NavItem,onNavigate:()=>void}){
  </>
 }
 
-export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram-footer.png" alt="" width={78} height={64}/><Image className="brand-wordmark" src="/images/logo-wordmark-footer.png" alt="" width={177} height={27}/></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>{contactDetails.phones.map(p=><a key={p.href} href={p.href}>{p.label}</a>)}<a className="footer-address" href={contactDetails.mapHref} target="_blank" rel="noreferrer">{contactDetails.address.map(l=><span key={l}>{l}</span>)}</a><a href={contactDetails.instagram.href} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
+export function Footer(){return <footer className="footer"><div className="footer-main"><div><Link className="wordmark footer-mark" href="/" aria-label="Thoughtful Tokens home"><Image className="brand-mark" src="/images/logo-monogram.png" alt="" width={78} height={64}/><Image className="brand-wordmark" src="/images/logo-wordmark.png" alt="" width={177} height={27}/></Link><p>Making gifts meaningful & useful.<br/>Har tohfe mein ek ehsaas chupa hota hai.</p></div><div className="footer-links"><div><small>EXPLORE</small>{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><small>SAY HELLO</small><a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>{contactDetails.phones.map(p=><a key={p.href} href={p.href}>{p.label}</a>)}<a className="footer-address" href={contactDetails.mapHref} target="_blank" rel="noreferrer">{contactDetails.address.map(l=><span key={l}>{l}</span>)}</a><a href={contactDetails.instagram.href} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13}/></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Thoughtful Tokens™</span><span>Made with thought, in India.</span><Link href="#top">Back to top ↑</Link></div></footer>}
 export function Photo({
  src,
  alt,
@@ -337,7 +337,7 @@ export function TestimonialList({fresh=[]}:{fresh?:Testimonial[]}){
  </Reveal>
  const fade=(i:number)=>reduceMotion?{}:{initial:{opacity:0,y:24},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.2},transition:{duration:.8,delay:(i%3)*.08,ease:[.22,1,.36,1]}}
  return <>
-  <div className="tw">{all.map((t,i)=><motion.figure key={i} className={`tw-card${t.quote.length<48?' tw-card--short':''}`} {...fade(i)}>
+  <div className="tw">{all.map((t,i)=><motion.figure key={i} className="tw-card" {...fade(i)}>
    <blockquote>{withMentions(t.quote)}</blockquote>
    {t.name&&<figcaption><strong>{t.name}</strong></figcaption>}
   </motion.figure>)}</div>

@@ -25,6 +25,7 @@ export default async function Testimonials() {
    <section className="closing compact" id="share">
     <Eyebrow>GIFTED WITH US?</Eyebrow>
     <h2>We’d love to hear<br /><em>from you.</em></h2>
+    <p>Every gift we create is meant to make a moment special. If ours made yours a little more memorable, you are just one click away to share your experience!!</p>
     <div className="form-wrap testimonial-share"><ShareExperienceForm /></div>
    </section>
   </>
