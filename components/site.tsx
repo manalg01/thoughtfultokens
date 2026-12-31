@@ -404,17 +404,17 @@ function PriceEnquiry({item,photoNumber,category,onClose}:{item:LinePhoto,photoN
  useEffect(()=>{firstField.current?.focus()},[])
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();const f=new FormData(e.currentTarget)
-  const name=String(f.get('name')||'').trim(),qty=String(f.get('qty')||'').trim(),phone=String(f.get('phone')||'').trim()
+  const name=String(f.get('name')||'').trim(),qty=String(f.get('qty')||'').trim(),phone=String(f.get('phone')||'').trim(),place=String(f.get('location')||'').trim()
   if(!name||!qty||!phone)return
   if(!/^\+?[\d\s()-]{7,20}$/.test(phone)){setError('Please enter a valid contact number.');return}
   setError('')
   const page=`${location.pathname}?photo=${photoNumber}`
-  const link=whatsappLink(whatsappMessage('Hi Thoughtful Tokens! I’d like to know the price for this:',[['Product',item.title],['Category',category],['Quantity',qty],['Name',name],['Contact number',phone],['Link',location.origin+page]]))
+  const link=whatsappLink(whatsappMessage('Hi Thoughtful Tokens! I’d like to know the price for this:',[['Product',item.title],['Category',category],['Quantity',qty],['Name',name],['Contact number',phone],['Location',place],['Link',location.origin+page]]))
   setWaLink(link)
   openWhatsapp(link)
   setSending(true)
   let ok=false
-  try{ok=(await fetch('/api/price-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,qty,phone,item:item.title,category,page,website:f.get('website')||''})})).ok}catch{}
+  try{ok=(await fetch('/api/price-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,qty,phone,location:place,item:item.title,category,page,website:f.get('website')||''})})).ok}catch{}
   setEmailed(ok)
   setSending(false)
   setSent(true)
@@ -431,6 +431,7 @@ function PriceEnquiry({item,photoNumber,category,onClose}:{item:LinePhoto,photoN
     <label>Name *<input ref={firstField} name="name" autoComplete="name" required placeholder="Your name"/></label>
     <label>Qty *<input name="qty" type="number" inputMode="numeric" min={1} required placeholder="e.g. 50"/></label>
     <label>Contact Number *<input name="phone" type="tel" autoComplete="tel" required placeholder="+91"/></label>
+    <label>Location<input name="location" autoComplete="address-level2" placeholder="e.g. Jaipur"/></label>
     <input className="feedback-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/>
     <button type="submit" className="enquire-price" disabled={sending}>{sending?'Sending…':'Send Enquiry'}</button>
     {error&&<p className="price-enquiry__error" role="alert">{error}</p>}
@@ -552,7 +553,7 @@ function WashingLine({entries,direction,onOpen}:{entries:LineEntry[],direction:1
  </div>
 }
 
-const LINE_TINTS=['#f7f1e8','#ecdfcf','#e4d3be','#f1e7da','#e8d9c6','#efe3d3']
+const LINE_TINTS=['#fff2d7','#ffe0b5','#f8c794','#ffe8c4','#fbd5a6','#f3d2a8']
 const LINE_PLACEHOLDERS=8
 // A search result links to "?photo=12": open that photo (counting from 1) as soon as the gallery loads.
 function OpenPhotoFromLink({count,onOpen}:{count:number,onOpen:(i:number)=>void}){

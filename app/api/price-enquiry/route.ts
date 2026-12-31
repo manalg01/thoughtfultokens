@@ -13,6 +13,7 @@ export async function POST(req: Request) {
  const name = clean(body.name, 60).replace(/\s+/g, ' ')
  const qty = clean(body.qty, 7)
  const phone = clean(body.phone, 20)
+ const place = clean(body.location, 40).replace(/\s+/g, ' ')
  const item = clean(body.item, 140)
  const category = clean(body.category, 60)
  const page = clean(body.page, 300)
@@ -36,6 +37,7 @@ export async function POST(req: Request) {
     ${row('Quantity', escapeHtml(qty))}
     ${row('Name', escapeHtml(name))}
     ${row('Contact number', `<a href="tel:${escapeHtml(phone.replace(/[^\d+]/g, ''))}" style="color:#20221f">${escapeHtml(phone)}</a>`)}
+    ${place ? row('Location', escapeHtml(place)) : ''}
    </table>
    <p>
     <a href="https://wa.me/${waNumber}" style="display:inline-block;padding:12px 22px;margin-right:10px;background:#25d366;color:#fff;text-decoration:none;border-radius:4px;font:600 14px Arial,sans-serif">Reply on WhatsApp</a>
