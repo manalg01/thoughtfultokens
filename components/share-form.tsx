@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { ArrowRight, Check } from 'lucide-react'
 import { Eyebrow } from '@/components/site'
 
@@ -10,9 +9,8 @@ const ERRORS: Record<string, string> = {
  missing: 'Please add your name and a few words.'
 }
 
-// A simple feedback box on the Testimonials page. What is sent here shows on the page straight away.
+// A simple feedback box on the Testimonials page. Posts are emailed to Thoughtful Tokens and appear once approved.
 export function ShareExperienceForm() {
- const router = useRouter()
  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
  const [error, setError] = useState('')
  // The experience box starts just tall enough for its hint text and grows as the person types.
@@ -45,7 +43,7 @@ export function ShareExperienceForm() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, feedback, website: f.get('website') || '' })
    })
-   if (res.ok) { setState('sent'); router.refresh(); return }
+   if (res.ok) { setState('sent'); return }
    const data = await res.json().catch(() => ({}))
    setError(ERRORS[data.error] || 'Something went wrong. Please try again.')
   } catch {
@@ -57,8 +55,7 @@ export function ShareExperienceForm() {
   <div className="feedback-done" role="status">
    <Check size={28} strokeWidth={1.4} aria-hidden="true" />
    <h2>Thank you!</h2>
-   <p>Your words are now on this page.</p>
-   <a className="button-dark" href="#wall">See it live <ArrowRight size={16} /></a>
+   <p>Your words have reached us. They’ll appear on this page as soon as we’ve had a look.</p>
   </div>
  )
  return (

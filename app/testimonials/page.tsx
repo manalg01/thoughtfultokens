@@ -5,7 +5,7 @@ import { getFeedback } from '@/lib/feedback'
 
 export const metadata: Metadata = { title: 'Testimonials — Thoughtful Tokens™' }
 
-// Built on every visit, so feedback posted in the box below shows straight away.
+// Built on every visit, so approved feedback shows straight away.
 export const dynamic = 'force-dynamic'
 
 export default async function Testimonials() {

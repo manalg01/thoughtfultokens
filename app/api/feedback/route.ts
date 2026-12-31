@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
-import { addFeedback, allowPost, feedbackConnected } from '@/lib/feedback'
+import { addPending, allowPost, approvalEmailConnected, feedbackConnected, reject, sendApprovalEmail } from '@/lib/feedback'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,8 +9,15 @@ function clean(value: unknown, max: number) {
  return value.replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max)
 }
 
+// The site's public address, for the Approve / Reject links in the email.
+function siteUrl(req: Request) {
+ if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '')
+ if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+ return new URL(req.url).origin
+}
+
 export async function POST(req: Request) {
- if (!feedbackConnected) return NextResponse.json({ error: 'not-connected' }, { status: 503 })
+ if (!feedbackConnected || !approvalEmailConnected) return NextResponse.json({ error: 'not-connected' }, { status: 503 })
  let body: Record<string, unknown>
  try { body = await req.json() } catch { return NextResponse.json({ error: 'bad-request' }, { status: 400 }) }
  // Hidden field that people never see; bots tend to fill it.
@@ -22,10 +28,16 @@ export async function POST(req: Request) {
  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
  try {
   if (!(await allowPost(ip))) return NextResponse.json({ error: 'too-many' }, { status: 429 })
-  await addFeedback({ name, quote })
+  const entry = await addPending({ name, quote })
+  try {
+   await sendApprovalEmail(entry, siteUrl(req))
+  } catch (err) {
+   // No email means nobody could ever approve it, so don't keep it.
+   await reject(entry.id)
+   throw err
+  }
  } catch {
   return NextResponse.json({ error: 'failed' }, { status: 502 })
  }
- revalidatePath('/testimonials')
  return NextResponse.json({ ok: true })
 }
