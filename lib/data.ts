@@ -58,6 +58,8 @@ const address = ['141, Vrindavan Vihar,', 'DCM, Ajmer Road,', 'Jaipur, Rajasthan
 export const contactDetails = {
  phones: [{ label: '98298-88814', href: 'tel:+919829888814' }, { label: '95710-08844', href: 'tel:+919571008844' }],
  email: 'thoughtfultokenspvt@gmail.com',
+ // Number that enquiry forms open a WhatsApp chat with (country code, no + or spaces).
+ whatsapp: '919829888814',
  address,
  mapHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.join(' '))}`,
  instagram: { handle: '@thoughtfultokenspvt.ltd', href: 'https://www.instagram.com/thoughtfultokenspvt.ltd/' },

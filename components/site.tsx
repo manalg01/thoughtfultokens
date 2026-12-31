@@ -8,6 +8,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Image as ImageIcon, M
 import { nav, images, visualJournalItems, clients, testimonials, contactDetails, type NavItem, type Testimonial } from '@/lib/data'
 import { SiteSearch } from '@/components/search'
 import { lockScroll } from '@/lib/scroll-lock'
+import { openWhatsapp, whatsappLink, whatsappMessage } from '@/lib/whatsapp'
 
 export function Header() {
  const [scrolled,setScrolled]=useState(false), [open,setOpen]=useState(false)
@@ -386,16 +387,35 @@ function Lightbox({items,index,setIndex,label}:{items:LinePhoto[],index:number|n
     </button>
    </li>)}</ul>}
   </div>
-  <AnimatePresence>{enquiring&&<PriceEnquiry key={items[index].src} item={items[index]} onClose={()=>setEnquiring(false)}/>}</AnimatePresence>
+  <AnimatePresence>{enquiring&&<PriceEnquiry key={items[index].src} item={items[index]} photoNumber={index+1} category={label.replace(/ gallery$/,"")} onClose={()=>setEnquiring(false)}/>}</AnimatePresence>
  </motion.div>}</AnimatePresence>
 }
 
-function PriceEnquiry({item,onClose}:{item:LinePhoto,onClose:()=>void}){
+// Sends the enquiry two ways: an email to Thoughtful Tokens (app/api/price-enquiry) and a WhatsApp chat
+// that opens on the visitor's phone with the product and details already typed.
+function PriceEnquiry({item,photoNumber,category,onClose}:{item:LinePhoto,photoNumber:number,category:string,onClose:()=>void}){
  const [sent,setSent]=useState(false)
+ const [sending,setSending]=useState(false)
+ const [error,setError]=useState('')
+ const [waLink,setWaLink]=useState('')
  const titleId=useId()
  const firstField=useRef<HTMLInputElement>(null)
  useEffect(()=>{firstField.current?.focus()},[])
- function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);if(!String(f.get('name')||'').trim()||!f.get('qty')||!f.get('phone'))return;setSent(true)}
+ async function submit(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();const f=new FormData(e.currentTarget)
+  const name=String(f.get('name')||'').trim(),qty=String(f.get('qty')||'').trim(),phone=String(f.get('phone')||'').trim()
+  if(!name||!qty||!phone)return
+  if(!/^\+?[\d\s()-]{7,20}$/.test(phone)){setError('Please enter a valid contact number.');return}
+  setError('')
+  const page=`${location.pathname}?photo=${photoNumber}`
+  const link=whatsappLink(whatsappMessage('Hi Thoughtful Tokens! I’d like to know the price for this:',[['Product',item.title],['Category',category],['Quantity',qty],['Name',name],['Contact number',phone],['Link',location.origin+page]]))
+  setWaLink(link)
+  openWhatsapp(link)
+  setSending(true)
+  try{await fetch('/api/price-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,qty,phone,item:item.title,category,page,website:f.get('website')||''})})}catch{}
+  setSending(false)
+  setSent(true)
+ }
  return <motion.div className="price-enquiry" role="dialog" aria-modal="true" aria-labelledby={titleId} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.2}} onClick={e=>{e.stopPropagation();onClose()}}>
   <motion.div className="price-enquiry__card" onClick={e=>e.stopPropagation()} initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:16}} transition={{duration:.25,ease:[.4,0,.2,1]}}>
    <button type="button" className="price-enquiry__close" aria-label="Close" onClick={onClose}><X size={18}/></button>
@@ -404,11 +424,13 @@ function PriceEnquiry({item,onClose}:{item:LinePhoto,onClose:()=>void}){
     <span className="price-enquiry__thumb"><Image src={item.src} alt="" fill sizes="64px" style={{objectFit:'cover'}}/></span>
     <p>{item.title}</p>
    </div>
-   {sent?<p className="price-enquiry__done">Thank you! We’ll get back to you with the price shortly.</p>:<form onSubmit={submit}>
+   {sent?<div className="price-enquiry__done"><p>Thank you! We’ll get back to you with the price shortly.</p><p className="price-enquiry__wa">WhatsApp should have opened with your enquiry. Just press send. Didn’t open? <a href={waLink} target="_blank" rel="noreferrer">Send on WhatsApp</a></p></div>:<form onSubmit={submit}>
     <label>Name *<input ref={firstField} name="name" autoComplete="name" required placeholder="Your name"/></label>
     <label>Qty *<input name="qty" type="number" inputMode="numeric" min={1} required placeholder="e.g. 50"/></label>
     <label>Contact Number *<input name="phone" type="tel" autoComplete="tel" required placeholder="+91"/></label>
-    <button type="submit" className="enquire-price">Send Enquiry</button>
+    <input className="feedback-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/>
+    <button type="submit" className="enquire-price" disabled={sending}>{sending?'Sending…':'Send Enquiry'}</button>
+    {error&&<p className="price-enquiry__error" role="alert">{error}</p>}
    </form>}
   </motion.div>
  </motion.div>

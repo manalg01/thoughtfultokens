@@ -596,3 +596,12 @@ main :is(h1,h2,h3,.story-lead,.story-closing,.why-closing,.founder-lead,.founder
 /* Testimonials page: keep the share band close to the last cards. */
 .testimonials-section.section-pad{padding-bottom:clamp(12px,1.6vw,24px)}
 #share.closing{padding-top:clamp(36px,4.4vw,60px)}
+.price-enquiry__error{margin:12px 0 0;font-size:13px;line-height:1.5;color:#a14a3b}
+.price-enquiry .enquire-price:disabled{opacity:.65;cursor:progress}
+/* After an enquiry is sent: thank-you with a WhatsApp fallback link. */
+.enquiry-sent{display:block;margin-top:22px;font-size:13px;line-height:1.6}
+.enquiry-sent p{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px}
+.enquiry-sent a,.price-enquiry__done a{color:#1f8a4c;text-decoration:underline;font-weight:600}
+.form-wrap .button-dark.form-submit:disabled{opacity:.7;cursor:progress}
+.price-enquiry__done p{margin:0}
+.price-enquiry__done .price-enquiry__wa{margin-top:10px;font:400 13px/1.55 var(--serif);color:#5f625c}

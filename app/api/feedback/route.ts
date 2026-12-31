@@ -1,20 +1,8 @@
 import { NextResponse } from 'next/server'
 import { addPending, allowPost, approvalEmailConnected, feedbackConnected, reject, sendApprovalEmail } from '@/lib/feedback'
+import { clean, siteUrl } from '@/lib/mail'
 
 export const dynamic = 'force-dynamic'
-
-// Removes control characters (keeping line breaks), trims, and collapses runs of blank lines.
-function clean(value: unknown, max: number) {
- if (typeof value !== 'string') return ''
- return value.replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max)
-}
-
-// The site's public address, for the Approve / Reject links in the email.
-function siteUrl(req: Request) {
- if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '')
- if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
- return new URL(req.url).origin
-}
 
 export async function POST(req: Request) {
  if (!feedbackConnected || !approvalEmailConnected) return NextResponse.json({ error: 'not-connected' }, { status: 503 })
