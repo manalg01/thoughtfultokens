@@ -398,6 +398,7 @@ function PriceEnquiry({item,photoNumber,category,onClose}:{item:LinePhoto,photoN
  const [sending,setSending]=useState(false)
  const [error,setError]=useState('')
  const [waLink,setWaLink]=useState('')
+ const [emailed,setEmailed]=useState(false)
  const titleId=useId()
  const firstField=useRef<HTMLInputElement>(null)
  useEffect(()=>{firstField.current?.focus()},[])
@@ -412,7 +413,9 @@ function PriceEnquiry({item,photoNumber,category,onClose}:{item:LinePhoto,photoN
   setWaLink(link)
   openWhatsapp(link)
   setSending(true)
-  try{await fetch('/api/price-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,qty,phone,item:item.title,category,page,website:f.get('website')||''})})}catch{}
+  let ok=false
+  try{ok=(await fetch('/api/price-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,qty,phone,item:item.title,category,page,website:f.get('website')||''})})).ok}catch{}
+  setEmailed(ok)
   setSending(false)
   setSent(true)
  }
@@ -424,7 +427,7 @@ function PriceEnquiry({item,photoNumber,category,onClose}:{item:LinePhoto,photoN
     <span className="price-enquiry__thumb"><Image src={item.src} alt="" fill sizes="64px" style={{objectFit:'cover'}}/></span>
     <p>{item.title}</p>
    </div>
-   {sent?<div className="price-enquiry__done"><p>Thank you! We’ll get back to you with the price shortly.</p><p className="price-enquiry__wa">WhatsApp should have opened with your enquiry. Just press send. Didn’t open? <a href={waLink} target="_blank" rel="noreferrer">Send on WhatsApp</a></p></div>:<form onSubmit={submit}>
+   {sent?<div className="price-enquiry__done" role="status"><p>{emailed?'Thank you! Your enquiry has been sent to us on email.':'Thank you! One last step:'}</p><p className="price-enquiry__wa">{emailed?'Please send it on WhatsApp too, so we can share the price faster.':'Please send your enquiry on WhatsApp so it reaches us.'}</p><a className="enquiry-sent__wa" href={waLink} target="_blank" rel="noreferrer">Send on WhatsApp</a></div>:<form onSubmit={submit}>
     <label>Name *<input ref={firstField} name="name" autoComplete="name" required placeholder="Your name"/></label>
     <label>Qty *<input name="qty" type="number" inputMode="numeric" min={1} required placeholder="e.g. 50"/></label>
     <label>Contact Number *<input name="phone" type="tel" autoComplete="tel" required placeholder="+91"/></label>
