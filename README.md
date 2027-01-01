@@ -2,7 +2,7 @@
 
 ### Thoughtful gifting, beautifully presented.
 
-[Thoughtful Tokens](https://thoughtfultokens.vercel.app/) is a premium gifting website for meaningful, personalized gifts for businesses, celebrations, and special occasions. Its visual-first editorial design pairs curated imagery and subtle motion with practical category discovery and gifting enquiries.
+[Thoughtful Tokens](https://www.thoughtfultokens.in/) is a premium gifting website for meaningful, personalized gifts for businesses, celebrations, and special occasions. Its visual-first editorial design pairs curated imagery and subtle motion with practical category discovery and gifting enquiries.
 
 ## Overview
 
@@ -42,7 +42,7 @@ Verified from `package.json` and the application source:
 
 The website is live and ready to explore!
 
-🌐 **Visit Thoughtful Tokens:** [https://thoughtfultokens.vercel.app/](https://thoughtfultokens.vercel.app/)
+🌐 **Visit Thoughtful Tokens:** [https://www.thoughtfultokens.in/](https://www.thoughtfultokens.in/)
 
 Open the link in your browser to explore the website and discover our gifting categories. No installation or setup required.
 
