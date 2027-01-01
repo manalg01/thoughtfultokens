@@ -119,7 +119,7 @@ export const otherClients: string[] = [
  'Krishna Kunj Welfare Association',
 ]
 
-// Testimonials shown on /testimonials, word for word as clients sent them (spelling and emojis included).
+// Testimonials shown on /testimonials, word for word as clients sent them (emojis included; only spelling mistakes corrected).
 // name: who wrote it, if known.
 export type Testimonial = { quote: string; name?: string }
 export const testimonials: Testimonial[] = [
@@ -129,15 +129,15 @@ export const testimonials: Testimonial[] = [
  { name: 'Shivani', quote: 'Thank you so much ! Sneha, for the lovely customised standees and logo-printed tissues. Everything turned out beautifully! Really appreciate the quality, finishing and attention to detail. It was a pleasure getting these customised through you.' },
  { name: 'Nikita', quote: 'Kids loved the return favours' },
  { name: 'Nidhi', quote: 'Thanks received\nNice Printed' },
- { name: 'Archana', quote: 'Thank you so much 🥰\n@thoughtfultokenspvt.ltd\nFor the Beautiful\nCoustomised gift 🥰\nLoving it❤️' },
+ { name: 'Archana', quote: 'Thank you so much 🥰\n@thoughtfultokenspvt.ltd\nFor the Beautiful\nCustomised gift 🥰\nLoving it❤️' },
  { name: 'Kapil Gupta', quote: 'Received it today.  Very nice, thank you' },
  { name: 'Megha', quote: 'Thanks for the beautiful gifts 🎁' },
- { quote: 'Must appreciate the beautiful momento crafted by @thoughtfultokenspvt.ltd' },
+ { quote: 'Must appreciate the beautiful memento crafted by @thoughtfultokenspvt.ltd' },
  { name: 'Aishwarya', quote: 'Bahot acha di😍' },
  { name: 'Pooja, Nagpur', quote: 'Passport covers received they loved it thank u so much' },
  { name: 'Arpita', quote: 'I absolutely loved the personalised paper napkins created for my birthday! ✨ I shared my own design, and @Sneha executed it beautifully and exactly the way I had envisioned. The quality and finish were lovely, and they added such a chic, personalised touch to the celebrations♥️\n\nThank you, @sneha, for bringing my design to life so beautifully! 🥂' },
- { name: 'Ani', quote: 'Thankyou Thoughtful Tokens for such beautiful mementos' },
- { name: 'Garima', quote: 'Thankyou Thoughtful Tokens for this lovely piece' },
+ { name: 'Ani', quote: 'Thank you Thoughtful Tokens for such beautiful mementos' },
+ { name: 'Garima', quote: 'Thank you Thoughtful Tokens for this lovely piece' },
  { name: 'Dr. Nidha', quote: 'Such natural candid while flaunting beautiful mementos by none other than @thoughtfultokenspvt.ltd .\n@ca.snehaparwal you are so creative ❤️' },
  { name: 'Shivani', quote: 'Such a beautiful and thoughtful token of love' },
  { name: 'Suman', quote: 'Loved them Di! 😍' },
@@ -156,10 +156,10 @@ export const testimonials: Testimonial[] = [
  { name: 'Pratibha', quote: 'Such a  beautiful and thoughtful love of token all thanks to🫶\n@thoughtfultokenspvt.ltd' },
  { name: 'Survi', quote: 'Loved it thank you so much 🥰' },
  { name: 'Shilpa', quote: 'Beautiful 😍' },
- { name: 'Shagun', quote: 'Thankyou so much @Sneha for always providing me with such amazing scanners... always delivering the bestest possible 😍' },
- { name: 'Priyanka', quote: 'Thank you so much! Really gratefull' },
+ { name: 'Shagun', quote: 'Thank you so much @Sneha for always providing me with such amazing scanners... always delivering the bestest possible 😍' },
+ { name: 'Priyanka', quote: 'Thank you so much! Really grateful' },
  { name: 'Sandeep', quote: 'Thanks to you also for mementos' },
- { name: 'Apeksha', quote: 'Hey bhabhi\nThanks alot for the wonderful customised gift...\nThe hamper gave me lots of memories\nThanks a ton' },
+ { name: 'Apeksha', quote: 'Hey bhabhi\nThanks a lot for the wonderful customised gift...\nThe hamper gave me lots of memories\nThanks a ton' },
  { name: 'Akash', quote: 'Perfect ❤️' },
  { name: 'Shishir', quote: 'Frame was liked by everyone\neveryone appreciated the Concept' },
  { name: 'Pratibha', quote: 'Hi di\nThank you so much for the amazing and thoughtful gift …means a lot ..\nThe way u customised it especially for us …thank u from bottom of my heart ❤️' },
