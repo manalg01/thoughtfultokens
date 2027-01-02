@@ -169,6 +169,7 @@ export const testimonials: Testimonial[] = [
  { name: 'Meera', quote: 'Thank you so much for the fun filled party!! Had an awesome evening!! Lovely gifts too✨' },
  { name: 'Dilip', quote: 'Received. Superb.\nVery clean and neat!!' },
  { name: 'Pragya', quote: 'Everyone absolutely loved the passport covers. Thank you so much for such prompt and thoughtful service.' },
+ { quote: 'Dear Gaurav\nYou have procured excellent memento in the conference\n\nPlease share the name and number of vendor of memento' },
 ]
 
 
